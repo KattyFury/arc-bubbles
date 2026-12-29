@@ -19,17 +19,17 @@ const chip = (on: boolean) =>
 export default function Toolbar({ query, onQuery, tags, activeTag, onTag, leading }: Props) {
   return (
     <div className="flex flex-col gap-2 px-4 pt-3 sm:px-8">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <div className="min-w-0">{leading}</div>
+      <div className="flex items-center justify-between gap-3 sm:gap-4">
+        <div className="shrink-0">{leading}</div>
 
-        <label className="relative block w-full sm:w-72 xl:w-80">
+        <label className="relative block min-w-0 max-w-72 flex-1 xl:max-w-80">
           <span className="sr-only">Tìm thành viên, dự án hoặc tag</span>
           <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-arc-subtle" />
           <input
             value={query}
             onChange={(e) => onQuery(e.target.value)}
-            placeholder="Tìm builder hoặc dự án"
-            className="soft h-11 w-full rounded-full border-2 border-white bg-white/80 pl-10 pr-10 text-sm text-arc-ink placeholder:text-arc-subtle focus:border-[#1e6df7] focus:outline-none"
+            placeholder="Tìm kiếm"
+            className={`soft h-11 w-full rounded-full border-2 border-white bg-white/80 pl-9 text-ellipsis text-sm text-arc-ink placeholder:text-arc-subtle focus:border-[#1e6df7] focus:outline-none ${query ? 'pr-10' : 'pr-3'}`}
           />
           {query ? (
             <button
