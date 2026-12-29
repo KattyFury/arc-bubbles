@@ -34,7 +34,7 @@ State 2026-12-29: everything below is live, committed and pushed (live: 98 build
 - Rate limit: 10 submissions per IP per hour. Same project link + same builder is refused (409) when sent and when approved; the same link for another builder is allowed (co-owner).
 - Every card has its own address: `/?builder=<id>`, `/?project=<link without https>`; copy button in the card.
 - Order: by the private points, best first (screen, picture, Word export); people with a dead website always last. The sort menu is gone.
-- Footer: camera, Word export (`src/lib/exportDocx.ts`). Dead websites (`isDead` in `types.ts`: a dead project, or a builder with no working website) are pale red and always last: board, picture, Word file. Search stays top right on phones.
+- Footer: camera, Word export (`src/lib/exportDocx.ts`: one boxed table, a row per builder, columns STT, Tên, Sao, Profile Arc, Profile X, Dapp 1-3). Dead websites (`isDead` in `types.ts`: a dead project, or a builder with no working website) are pale red and always last: board, picture, Word file. Search stays top right on phones.
 - Camera button: PNG export (`src/lib/exportBoard.ts`; icons via `/api/icon`).
 
 ## Admin (/admin, password)

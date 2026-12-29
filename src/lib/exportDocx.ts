@@ -66,7 +66,17 @@ const MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml'
 
 const run = (text: string, props = '') => `<w:r><w:rPr>${props}</w:rPr><w:t xml:space="preserve">${esc(text)}</w:t></w:r>`
 
-/** One numbered line per builder: name / Arc House / X / each dapp. A missing field is a dash. */
+/** Column widths in twentieths of a point; the dapp columns share the rest of a landscape A4 page. */
+const PAGE_W = 15398
+const FIXED = [
+  ['STT', 700],
+  ['Tên', 3000],
+  ['Sao', 900],
+  ['Profile Arc', 1500],
+  ['Profile X', 2400],
+] as const
+
+/** A sheet-like table: one row per builder, one boxed cell per field. A missing field is a dash. */
 export function buildersDocx(builders: Member[], title: string, subtitle: string): Blob {
   const links: string[] = []
   const link = (text: string, url?: string) => {
@@ -75,26 +85,47 @@ export function buildersDocx(builders: Member[], title: string, subtitle: string
     links.push(href)
     return `<w:hyperlink r:id="link${links.length}">${run(text, '<w:color w:val="1E6DF7"/>')}</w:hyperlink>`
   }
-  const lines = builders.map((m) => {
-    const fields = [
+  const dapps = Math.max(3, ...builders.map((m) => m.projects.length))
+  const dappW = Math.floor((PAGE_W - FIXED.reduce((sum, [, w]) => sum + w, 0)) / dapps)
+  const widths = [...FIXED.map(([, w]) => w), ...Array<number>(dapps).fill(dappW)]
+  const row = (cells: string[], props = '', shade = '') =>
+    `<w:tr><w:trPr><w:cantSplit/>${props}</w:trPr>${cells
+      .map((c, i) => `<w:tc><w:tcPr><w:tcW w:w="${widths[i]}" w:type="dxa"/>${shade}<w:vAlign w:val="center"/></w:tcPr><w:p>${c}</w:p></w:tc>`)
+      .join('')}</w:tr>`
+  const head = [...FIXED.map(([name]) => name), ...Array.from({ length: dapps }, (_, i) => `Dapp ${i + 1}`)]
+  const rows = builders.map((m, n) =>
+    row([
+      run(String(n + 1)),
       run(m.name, '<w:b/>'),
+      m.tier > 0 ? run('★'.repeat(m.tier), '<w:color w:val="E0A100"/>') : run('–'),
       link('Arc House', m.arcHouse),
       link(`@${m.x?.split('/').pop() ?? ''}`, m.x),
-      ...m.projects.map((p) => link(p.linkStatus === 'dead' ? `${p.name} (!)` : p.name, p.url)),
-    ]
-    return `<w:p><w:pPr><w:keepLines/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr><w:spacing w:after="100"/></w:pPr>${fields.join(run(' / ', '<w:color w:val="9AA8BD"/>'))}</w:p>`
-  })
+      ...Array.from({ length: dapps }, (_, i) => {
+        const p = m.projects[i]
+        return p ? link(p.linkStatus === 'dead' ? `${p.name} (!)` : p.name, p.url) : run('–')
+      }),
+    ]),
+  )
+  const border = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV']
+    .map((side) => `<w:${side} w:val="single" w:sz="4" w:space="0" w:color="B7C3D6"/>`)
+    .join('')
+  const table =
+    `<w:tbl><w:tblPr><w:tblW w:w="${widths.reduce((a, b) => a + b, 0)}" w:type="dxa"/><w:tblBorders>${border}</w:tblBorders><w:tblLayout w:type="fixed"/>` +
+    '<w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
+    `<w:tblGrid>${widths.map((w) => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>` +
+    row(head.map((name) => run(name, '<w:b/>')), '<w:tblHeader/>', '<w:shd w:val="clear" w:color="auto" w:fill="DCEAFF"/>') +
+    rows.join('') +
+    '</w:tbl><w:p/>'
   const body =
     `<w:p><w:pPr><w:spacing w:after="40"/></w:pPr>${run(title, '<w:b/><w:sz w:val="36"/>')}</w:p>` +
-    `<w:p><w:pPr><w:spacing w:after="280"/></w:pPr>${run(subtitle, '<w:color w:val="6B7A90"/><w:sz w:val="20"/>')}</w:p>` +
-    lines.join('')
+    `<w:p><w:pPr><w:spacing w:after="200"/></w:pPr>${run(subtitle, '<w:color w:val="6B7A90"/><w:sz w:val="20"/>')}</w:p>` +
+    table
   return zip({
-    '[Content_Types].xml': `${XML}<Types xmlns="${PKG}/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="${MIME}.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="${MIME}.styles+xml"/><Override PartName="/word/numbering.xml" ContentType="${MIME}.numbering+xml"/></Types>`,
+    '[Content_Types].xml': `${XML}<Types xmlns="${PKG}/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="${MIME}.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="${MIME}.styles+xml"/></Types>`,
     '_rels/.rels': `${XML}<Relationships xmlns="${PKG}/relationships"><Relationship Id="doc" Type="${REL}/officeDocument" Target="word/document.xml"/></Relationships>`,
-    'word/document.xml': `${XML}<w:document ${W} xmlns:r="${REL}"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`,
-    'word/styles.xml': `${XML}<w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="21"/><w:lang w:val="vi-VN"/></w:rPr></w:rPrDefault></w:docDefaults></w:styles>`,
-    'word/numbering.xml': `${XML}<w:numbering ${W}><w:abstractNum w:abstractNumId="0"><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="decimal"/><w:lvlText w:val="%1."/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="567" w:hanging="567"/></w:pPr></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>`,
-    'word/_rels/document.xml.rels': `${XML}<Relationships xmlns="${PKG}/relationships"><Relationship Id="styles" Type="${REL}/styles" Target="styles.xml"/><Relationship Id="numbering" Type="${REL}/numbering" Target="numbering.xml"/>${links
+    'word/document.xml': `${XML}<w:document ${W} xmlns:r="${REL}"><w:body>${body}<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="360" w:footer="360" w:gutter="0"/></w:sectPr></w:body></w:document>`,
+    'word/styles.xml': `${XML}<w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="19"/><w:lang w:val="vi-VN"/></w:rPr></w:rPrDefault></w:docDefaults></w:styles>`,
+    'word/_rels/document.xml.rels': `${XML}<Relationships xmlns="${PKG}/relationships"><Relationship Id="styles" Type="${REL}/styles" Target="styles.xml"/>${links
       .map((href, i) => `<Relationship Id="link${i + 1}" Type="${REL}/hyperlink" Target="${esc(href)}" TargetMode="External"/>`)
       .join('')}</Relationships>`,
   })
