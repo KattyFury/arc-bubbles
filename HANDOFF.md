@@ -16,9 +16,11 @@ State 2026-12-29: everything below is live, committed and pushed (live: 98 build
 - Base list: `src/data/members.json` (`tier` = stars; avatars in `public/avatars`, not auto-updated). `hidden: true` keeps a person in the file but off the board (7 people: not Vietnamese).
 - Points: `points` + `pointsUpdatedAt`, in members.json or, for `sub-<n>` people, in `submissions.data`. Last import 2026-12-29 (66 builders, matched by Arc House link); 23 still have the 2026-12-02 value, 2 have none (Nhã Trân, Nguyễn Thái Duy). Stars are the Architect badge, not points.
 - Links: `src/data/links.json` = status, HTTP code and site description per link, checked 2026-12-29. Dead = red "!": Vietphin, Luckydraw 98, T-Rex Run Game (all three: private Netlify), ArcMap, Clean Privacy. Every doubtful link was also opened in headless Chrome. The "96 websites" list Hiếu sent uses old links for 15 projects; the board already has the working ones, do not import those. Flowlend works only with www. Ho Anh nhat has no project shown: "Ví Chung" has no link yet. FusePay is alive at fusepay.space (the dead one was fusepayapp.space). Refresh: request every link again, rewrite the file, deploy.
+- Automatic link check (`worker/links.ts`, hourly cron at :17, 8 links a run, so every link about twice a day; just-failed ones first). Results are in D1 `links` and override links.json. Dead after 3 failed runs in a row, alive again after one good one; 403/429 keep the old status. Run by hand: `POST /api/admin/check-links`. 2026-12-29: all 99 links agree with links.json (94 alive, 5 dead).
 - `src/data/merge.ts` applies D1 on top of members.json, for the page and the worker. New files in `src/data` need `git add -f` (`.gitignore` has `data/`).
 - D1 `avnb-reports` (`worker/schema.sql`) overrides it at runtime, no redeploy:
   - `submissions`: visitor adds/edits, `pending` until approved in /admin.
+  - A submission of kind `link` = "Báo link mới" on a dead website's card; approving it writes a `changes` row `update` (old address to new) for every builder who lists it.
   - `changes`: applied in order after members.json: `add` (approved project), `replace` (approved profile edit), `remove`/`update` (old admin Sửa/Xoá, no longer written).
   - `reports`: unused since 2026-12-09 (Báo cáo removed); table left in place, empty.
 - Add a person by hand: Arc House data is in local `data/arc-house-members.db` (X, picture, badges; no profile link: Arc House needs login, ask Hiếu). Stars = Architect badge tier, not points.
@@ -31,6 +33,7 @@ State 2026-12-29: everything below is live, committed and pushed (live: 98 build
 - Big + button, bottom centre: add a person (name, X, Arc House, one project) or a project for someone. Goes to Chờ duyệt.
 - Rate limit: 10 submissions per IP per hour. Same project link + same builder is refused (409) when sent and when approved; the same link for another builder is allowed (co-owner).
 - Every card has its own address: `/?builder=<id>`, `/?project=<link without https>`; copy button in the card.
+- Default order: highest points first (screen and Word export); people with a dead website always last.
 - Footer: sort/filter by points, camera, Word export (`src/lib/exportDocx.ts`). Dead websites (`isDead` in `types.ts`: a dead project, or a builder with no working website) are pale red and always last: board, picture, Word file. Search stays top right on phones.
 - Camera button: PNG export (`src/lib/exportBoard.ts`; icons via `/api/icon`).
 
@@ -45,7 +48,7 @@ All 82 links checked (fetch, JS bundle scan for wallet/chain code, Chrome for un
 1. Hiếu will send more: remaining points, categories, the Ví Chung link.
 2. Phone layout with names (2026-12-29) not yet seen on Hiếu's iPhone (checked headless at 393 px).
 3. 31 projects still show initials (no icon, down, bot-blocked or emoji icon): set `logo` by hand if Hiếu sends them.
-4. Re-arrange the bubbles (planned 12-05): ask what decides order and size.
+4. Order: done (points first). Size is still open.
 5. List the 4 Circle staff? (Hiếu to decide.)
 
 ## Gotchas

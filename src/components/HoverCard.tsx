@@ -14,6 +14,8 @@ interface Props {
   onHoverOut: () => void
   onClose: () => void
   onEdit: (member: Member) => void
+  /** Suggest a new address for a dead link. */
+  onNewLink: (project: Project) => void
 }
 
 const CARD_W = 300
@@ -77,7 +79,7 @@ function ProjectIcon({ url, logo, name }: { url: string; logo?: string; name: st
   )
 }
 
-function LinkRow({ name, project }: { name: string; project: Project }) {
+function LinkRow({ name, project, onNewLink }: { name: string; project: Project; onNewLink: (project: Project) => void }) {
   const { url } = project
   const dead = project.linkStatus === 'dead'
   const href = safeHref(url)
@@ -94,7 +96,7 @@ function LinkRow({ name, project }: { name: string; project: Project }) {
       {href ? <ExternalLink size={14} className="shrink-0 text-arc-subtle" aria-hidden="true" /> : null}
     </>
   )
-  return href ? (
+  const row = href ? (
     <a
       href={href}
       target="_blank"
@@ -106,9 +108,22 @@ function LinkRow({ name, project }: { name: string; project: Project }) {
   ) : (
     <div className="flex min-h-[44px] items-center gap-2 rounded-xl bg-[#eef6ff] px-3 py-2">{content}</div>
   )
+  if (!dead) return row
+  return (
+    <>
+      {row}
+      <button
+        type="button"
+        onClick={() => onNewLink(project)}
+        className="min-h-[44px] rounded-xl border-2 border-arc-accent bg-white text-[13px] font-bold text-arc-accent"
+      >
+        Báo link mới
+      </button>
+    </>
+  )
 }
 
-export default function HoverCard({ item, rect, pinned, onHoverIn, onHoverOut, onClose, onEdit }: Props) {
+export default function HoverCard({ item, rect, pinned, onHoverIn, onHoverOut, onClose, onEdit, onNewLink }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const [pos, setPos] = useState<{ left: number; top: number } | null>(null)
   const sheet = typeof window !== 'undefined' && window.innerWidth < 640
@@ -179,7 +194,7 @@ export default function HoverCard({ item, rect, pinned, onHoverIn, onHoverOut, o
           </div>
           {project.about ? <p className="mt-3 text-pretty text-[13px] leading-snug text-arc-ink/85">{project.about}</p> : null}
           <div className="mt-3 grid gap-1.5">
-            <LinkRow name="Mở website" project={project} />
+            <LinkRow name="Mở website" project={project} onNewLink={onNewLink} />
           </div>
           {owners.map((m, i) => (
             <div key={m.id} className={`flex items-start gap-2.5 ${i === 0 ? 'mt-3 border-t border-[#d5e6ff] pt-3' : 'mt-2'}`}>
@@ -210,7 +225,7 @@ export default function HoverCard({ item, rect, pinned, onHoverIn, onHoverOut, o
           {member.projects.length > 0 ? (
             <div className="mt-3 grid gap-1.5">
               {member.projects.map((p) => (
-                <LinkRow key={p.id} name={p.name} project={p} />
+                <LinkRow key={p.id} name={p.name} project={p} onNewLink={onNewLink} />
               ))}
             </div>
           ) : null}

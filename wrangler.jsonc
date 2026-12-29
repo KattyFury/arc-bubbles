@@ -5,6 +5,8 @@
   "workers_dev": true,
   "routes": [{ "pattern": "avnb.0xhieu.xyz", "custom_domain": true }],
   "main": "worker/index.ts",
+  // Link check: a few links every hour, everyone at least once a day.
+  "triggers": { "crons": ["17 * * * *"] },
   "d1_databases": [{ "binding": "DB", "database_name": "avnb-reports", "database_id": "80f70509-1216-48a1-9910-e7078ede674c" }],
   "assets": {
     "run_worker_first": ["/api/*"],

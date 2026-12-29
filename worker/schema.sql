@@ -30,3 +30,10 @@ CREATE TABLE IF NOT EXISTS changes (
   data TEXT,
   created_at INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS links (
+  key TEXT PRIMARY KEY,
+  status TEXT NOT NULL,
+  http INTEGER,
+  fails INTEGER NOT NULL DEFAULT 0,
+  checked_at INTEGER NOT NULL
+);

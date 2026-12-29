@@ -70,6 +70,15 @@ export interface RawFile {
   community?: string
   isSample?: boolean
   members?: RawMember[]
+  links?: Record<string, LiveLink>
+}
+
+/** One link's latest check by the worker, keyed by urlKey. */
+export interface LiveLink {
+  status: 'alive' | 'dead'
+  http: number | null
+  /** YYYY-MM-DD */
+  checkedAt: string
 }
 
 /** Default profile picture from an X profile URL, via unavatar.io. */
@@ -80,14 +89,15 @@ function xAvatar(x?: string): string | undefined {
 
 const LINKS = linkFile.links as Record<string, { status: string; http: number | null; about?: string }>
 
-function linkInfo(url: string): Partial<Project> {
-  const link = LINKS[urlKey(url)]
+function linkInfo(url: string, live?: Record<string, LiveLink>): Partial<Project> {
+  const key = urlKey(url)
+  const link = live?.[key] ?? LINKS[key]
   if (!link) return {}
   return {
     linkStatus: link.status === 'dead' ? 'dead' : 'alive',
     linkHttpStatus: link.http,
-    linkCheckedAt: linkFile.checkedAt,
-    about: link.about,
+    linkCheckedAt: live?.[key]?.checkedAt ?? linkFile.checkedAt,
+    about: LINKS[key]?.about,
   }
 }
 
@@ -109,7 +119,7 @@ export function parseMembers(file: RawFile): Member[] {
         url: normalizeUrl(p.url ?? ''),
         logo: p.logo?.trim() || undefined,
         ownerId: id,
-        ...linkInfo(p.url ?? ''),
+        ...linkInfo(p.url ?? '', file.links),
       }))
     const x = m.x?.trim() || undefined
     out.push({
@@ -158,11 +168,11 @@ export const showDate = (day: string): string => day.split('-').reverse().join('
 export const showPoints = (points: number): string => `${points.toLocaleString('vi-VN')} point`
 
 export const ORDERS = [
-  { id: 'default', label: 'Thứ tự gốc' },
   { id: 'high', label: 'Point cao trước' },
   { id: 'low', label: 'Point thấp trước' },
   { id: 'min1000', label: 'Từ 1.000 point', min: 1000 },
   { id: 'min5000', label: 'Từ 5.000 point', min: 5000 },
+  { id: 'default', label: 'Thứ tự gốc' },
 ] as const
 export type Order = (typeof ORDERS)[number]['id']
 

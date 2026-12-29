@@ -5,6 +5,7 @@ import ModeSwitch from '@/components/ModeSwitch'
 import Toolbar from '@/components/Toolbar'
 import AddDialog from '@/components/AddDialog'
 import EditDialog from '@/components/EditDialog'
+import LinkDialog from '@/components/LinkDialog'
 import { ArrowDownWideNarrow, Camera, FileText, Plus } from 'lucide-react'
 import { toast } from 'sonner'
 import { exportBoard } from '@/lib/exportBoard'
@@ -21,6 +22,7 @@ import {
   type BoardItem,
   type Member,
   type Order,
+  type Project,
   type ViewMode,
 } from '@/data/types'
 
@@ -37,12 +39,13 @@ interface Active {
 export default function App() {
   const [wanted, setWanted] = useState(keyFromAddress)
   const [mode, setMode] = useState<ViewMode>(wanted?.startsWith('p:') ? 'projects' : 'people')
-  const [order, setOrder] = useState<Order>('default')
+  const [order, setOrder] = useState<Order>('high')
   const [query, setQuery] = useState('')
   const [tag, setTag] = useState<string | null>(null)
   const [active, setActive] = useState<Active | null>(null)
   const [adding, setAdding] = useState(false)
   const [editing, setEditing] = useState<Member | null>(null)
+  const [moving, setMoving] = useState<Project | null>(null)
   const [exporting, setExporting] = useState(false)
   const roster = useRoster()
   const { builders, loaded } = roster
@@ -90,6 +93,7 @@ export default function App() {
     pendingKey.current = null
   }, [])
   const closeEdit = useCallback(() => setEditing(null), [])
+  const closeMove = useCallback(() => setMoving(null), [])
   const close = useCallback(() => {
     cancelClose()
     setActive(null)
@@ -228,6 +232,10 @@ export default function App() {
               close()
               setEditing(member)
             }}
+            onNewLink={(project) => {
+              close()
+              setMoving(project)
+            }}
           />
         ) : null}
       </main>
@@ -266,7 +274,7 @@ export default function App() {
           <label
             title="Sắp xếp theo point"
             className={`soft relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 text-arc-ink focus-within:border-[#1e6df7] ${
-              order === 'default' ? 'border-white bg-white/80' : 'border-arc-accent bg-arc-surface'
+              order === 'high' ? 'border-white bg-white/80' : 'border-arc-accent bg-arc-surface'
             }`}
           >
             <ArrowDownWideNarrow size={18} aria-hidden="true" />
@@ -300,7 +308,7 @@ export default function App() {
             type="button"
             onClick={() =>
               exportDocx(
-                orderItems(buildItems(builders, 'people'), 'default').map((item) => item.member),
+                orderItems(buildItems(builders, 'people'), 'high').map((item) => item.member),
                 `Builder ${COMMUNITY}`,
                 `${builders.length} builder · ${projectCount} dự án · ${new Date().toLocaleDateString('vi-VN')}`,
               )
@@ -316,6 +324,7 @@ export default function App() {
       </footer>
 
       {editing ? <EditDialog member={editing} onClose={closeEdit} /> : null}
+      {moving ? <LinkDialog project={moving} onClose={closeMove} /> : null}
       {adding ? <AddDialog roster={roster} onClose={() => setAdding(false)} /> : null}
     </div>
   )

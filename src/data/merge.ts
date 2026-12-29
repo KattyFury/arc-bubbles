@@ -1,10 +1,12 @@
 // Approved additions on top of members.json. Used by the page and by the worker's duplicate check.
 import { urlKey } from '../lib/favicon'
-import type { RawFile, RawMember, RawProject } from './types'
+import type { LiveLink, RawFile, RawMember, RawProject } from './types'
 
 /** Approved visitor additions, served by the worker from D1. */
 export interface Additions {
   people: RawMember[]
+  /** Latest link checks; newer than links.json. */
+  links?: Record<string, LiveLink>
   /** Applied in order: add a project, remove or update one (matched by URL), or replace the profile. */
   changes: {
     memberId: string
@@ -39,5 +41,5 @@ export function merge(base: RawFile, add: Additions): RawFile {
       Object.assign(m, { name: c.data.name, x: c.data.x, arcHouse: c.data.arcHouse, projects: c.data.projects ?? [] })
     }
   }
-  return { ...base, members }
+  return { ...base, members, links: add.links }
 }

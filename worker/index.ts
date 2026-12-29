@@ -3,6 +3,7 @@ import { merge, type Additions } from '../src/data/merge'
 import roster from '../src/data/members.json'
 import type { RawMember, RawProject } from '../src/data/types'
 import { urlKey } from '../src/lib/favicon'
+import { checkLinks, linkRows } from './links'
 
 interface Statement {
   bind(...values: unknown[]): Statement
@@ -161,7 +162,8 @@ async function knownMember(memberId: string | null, env: Env): Promise<boolean> 
 interface NewRow {
   kind: string
   memberId: string | null
-  data: RawMember & RawProject
+  /** oldUrl: kind 'link' only, the dead address that `url` replaces. */
+  data: RawMember & RawProject & { oldUrl?: string }
 }
 
 const lastPart = (url?: string) => urlKey(url ?? '').split(/[/?#]/).pop() ?? ''
@@ -180,7 +182,7 @@ const hasLink = (projects: RawProject[] | undefined, url?: string) =>
 async function onBoard(row: NewRow, env: Env): Promise<boolean> {
   if (row.kind === 'edit') return false
   const members = merge(roster, await approved(env)).members ?? []
-  if (row.kind === 'project') return hasLink(members.find((m) => m.id === row.memberId)?.projects, row.data.url)
+  if (row.kind === 'project' || row.kind === 'link') return hasLink(members.find((m) => m.id === row.memberId)?.projects, row.data.url)
   return members.some((m) => samePerson(m, row.data) && hasLink(m.projects, row.data.projects?.[0]?.url))
 }
 
@@ -193,7 +195,7 @@ async function isPending(row: NewRow, env: Env): Promise<boolean> {
     if (r.member_id !== row.memberId) return false
     if (row.kind === 'edit') return r.data === JSON.stringify(row.data)
     const data = JSON.parse(r.data) as RawMember & RawProject
-    if (row.kind === 'project') return urlKey(data.url ?? '') === urlKey(row.data.url ?? '')
+    if (row.kind === 'project' || row.kind === 'link') return urlKey(data.url ?? '') === urlKey(row.data.url ?? '')
     return samePerson(data, row.data) && hasLink(data.projects, row.data.projects?.[0]?.url)
   })
 }
@@ -237,6 +239,12 @@ async function createSubmission(request: Request, env: Env): Promise<Response> {
       if (new Set(urls).size < urls.length) return json({ error: 'duplicate' }, 409)
       row = { kind: 'edit', memberId, data: { name, x: x ?? undefined, arcHouse: arcHouse ?? undefined, projects: projects as RawProject[] } }
     }
+  } else if (body?.kind === 'link') {
+    const memberId = text(body.memberId, 120)
+    const url = website(body.url)
+    const member = (merge(roster, await approved(env)).members ?? []).find((m) => m.id === memberId)
+    const project = member?.projects?.find((p) => urlKey(p.url ?? '') === urlKey(String(body.oldUrl ?? '')))
+    if (url && project) row = { kind: 'link', memberId, data: { name: project.name, url, oldUrl: project.url } }
   }
   if (!row) return json({ error: 'bad_request' }, 400)
 
@@ -265,6 +273,9 @@ interface SubmissionRow {
   created_at: number
 }
 
+/** YYYY-MM-DD in Vietnam (UTC+7). */
+const vietnamDay = (ms: number) => new Date(ms + 7 * 3_600_000).toISOString().slice(0, 10)
+
 /** Approved additions, merged into the board by every visitor. */
 async function approved(env: Env): Promise<Additions> {
   const { results } = await env.DB.prepare(
@@ -281,10 +292,18 @@ async function approved(env: Env): Promise<Additions> {
     const row = c as Record<string, unknown>
     return { ...row, data: row.data ? JSON.parse(String(row.data)) : undefined }
   })
-  return { people, changes: changes as unknown as Additions['changes'] }
+  const links: Additions['links'] = {}
+  for (const r of await linkRows(env.DB)) {
+    links[r.key] = { status: r.status, http: r.http, checkedAt: vietnamDay(r.checked_at) }
+  }
+  return { people, changes: changes as unknown as Additions['changes'], links }
 }
 
 export default {
+  async scheduled(_event: unknown, env: Env): Promise<void> {
+    await checkLinks(merge(roster, await approved(env)), env.DB)
+  },
+
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const { pathname, searchParams } = new URL(request.url)
     if (pathname === '/api/icon' && request.method === 'GET') return icon(searchParams.get('domain') ?? '', env, ctx)
@@ -301,15 +320,27 @@ export default {
         ).all()
         return json({ submissions: results })
       }
+      // Same as the hourly run, by hand.
+      if (pathname === '/api/admin/check-links' && request.method === 'POST') {
+        return json({ checked: await checkLinks(merge(roster, await approved(env)), env.DB) })
+      }
       const sub = /^\/api\/admin\/submissions\/(\d+)(\/approve)?$/.exec(pathname)
       if (sub?.[2] && request.method === 'POST') {
         const row = await env.DB.prepare("SELECT kind, member_id, data FROM submissions WHERE id = ? AND status = 'pending'")
           .bind(Number(sub[1]))
           .first<{ kind: string; member_id: string; data: string }>()
         if (!row) return json({ error: 'not_found' }, 404)
-        const data = JSON.parse(row.data) as RawMember & RawProject
+        const data = JSON.parse(row.data) as NewRow['data']
         if (await onBoard({ kind: row.kind, memberId: row.member_id, data }, env)) return json({ error: 'duplicate' }, 409)
-        if (row.kind !== 'person') {
+        if (row.kind === 'link') {
+          // The project moved: every builder listing the old address gets the new one.
+          for (const m of merge(roster, await approved(env)).members ?? []) {
+            if (!hasLink(m.projects, data.oldUrl)) continue
+            await env.DB.prepare("INSERT INTO changes (member_id, url, action, name, new_url, created_at) VALUES (?, ?, 'update', ?, ?, ?)")
+              .bind(m.id, data.oldUrl, data.name, data.url, Date.now())
+              .run()
+          }
+        } else if (row.kind !== 'person') {
           await env.DB.prepare("INSERT INTO changes (member_id, url, action, data, created_at) VALUES (?, '', ?, ?, ?)")
             .bind(row.member_id, row.kind === 'edit' ? 'replace' : 'add', row.data, Date.now())
             .run()
