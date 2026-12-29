@@ -1,5 +1,6 @@
+import linkFile from './links.json'
 import raw from './members.json'
-import { normalizeUrl } from '@/lib/favicon'
+import { normalizeUrl, urlKey } from '../lib/favicon'
 
 export interface Project {
   id: string
@@ -7,6 +8,13 @@ export interface Project {
   url: string
   logo?: string
   ownerId: string
+  /** Last check of the link (links.json); absent for a project added since. */
+  linkStatus?: 'alive' | 'dead'
+  /** null: no answer at all. */
+  linkHttpStatus?: number | null
+  linkCheckedAt?: string
+  /** What the site says about itself. */
+  about?: string
 }
 
 export interface Member {
@@ -17,8 +25,9 @@ export interface Member {
   tags: string[]
   /** Arc House Architect badge tier shown as stars, 0 to 3. */
   tier: number
-  /** Arc House contribution points, from the last data pull. */
+  /** Arc House contribution points, and the day they were read (YYYY-MM-DD). */
   points?: number
+  pointsUpdatedAt?: string
   arcHouse?: string
   x?: string
   projects: Project[]
@@ -49,6 +58,9 @@ export interface RawMember {
   tags?: string[]
   tier?: number
   points?: number
+  pointsUpdatedAt?: string
+  /** Kept in the file but not shown: not a Vietnamese builder. */
+  hidden?: boolean
   arcHouse?: string
   x?: string
   projects?: RawProject[]
@@ -66,13 +78,26 @@ function xAvatar(x?: string): string | undefined {
   return handle ? `https://unavatar.io/x/${handle}` : undefined
 }
 
-/** Parse every member in a file, builders or not. */
+const LINKS = linkFile.links as Record<string, { status: string; http: number | null; about?: string }>
+
+function linkInfo(url: string): Partial<Project> {
+  const link = LINKS[urlKey(url)]
+  if (!link) return {}
+  return {
+    linkStatus: link.status === 'dead' ? 'dead' : 'alive',
+    linkHttpStatus: link.http,
+    linkCheckedAt: linkFile.checkedAt,
+    about: link.about,
+  }
+}
+
+/** Every member shown on the board, with or without a project. */
 export function parseMembers(file: RawFile): Member[] {
   const seen = new Set<string>()
   const out: Member[] = []
   for (const [index, m] of (file.members ?? []).entries()) {
     const name = (m.name ?? '').trim()
-    if (!name) continue
+    if (!name || m.hidden) continue
     let id = (m.id ?? '').trim() || `member-${index}`
     while (seen.has(id)) id = `${id}-${index}`
     seen.add(id)
@@ -84,6 +109,7 @@ export function parseMembers(file: RawFile): Member[] {
         url: normalizeUrl(p.url ?? ''),
         logo: p.logo?.trim() || undefined,
         ownerId: id,
+        ...linkInfo(p.url ?? ''),
       }))
     const x = m.x?.trim() || undefined
     out.push({
@@ -93,6 +119,7 @@ export function parseMembers(file: RawFile): Member[] {
       x,
       tier: Math.min(3, Math.max(0, Math.trunc(Number(m.tier) || 0))),
       points: typeof m.points === 'number' ? m.points : undefined,
+      pointsUpdatedAt: m.pointsUpdatedAt,
       bio: (m.bio ?? '').trim(),
       tags: (m.tags ?? []).map((t) => t.trim().toLowerCase()).filter(Boolean),
       arcHouse: m.arcHouse?.trim() || undefined,
@@ -108,9 +135,6 @@ export const BASE_FILE = raw as RawFile
 export const COMMUNITY = BASE_FILE.community ?? 'Arc Vietnam'
 export const IS_SAMPLE = BASE_FILE.isSample === true
 
-/** Only builders (members with at least one project) get a bubble. */
-export const builderList = (members: Member[]): Member[] => members.filter((m) => m.projects.length > 0)
-
 export function buildItems(builders: Member[], mode: ViewMode): BoardItem[] {
   if (mode === 'people') {
     return builders.map((member) => ({ key: `m:${member.id}`, kind: 'member', member }))
@@ -118,14 +142,43 @@ export function buildItems(builders: Member[], mode: ViewMode): BoardItem[] {
   const byUrl = new Map<string, BoardItem>()
   for (const member of builders) {
     for (const project of member.projects) {
-      const url = project.url.toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '')
+      const url = urlKey(project.url)
       const first = byUrl.get(url)
-      if (!first) byUrl.set(url, { key: `p:${project.id}`, kind: 'project', member, project })
+      if (!first) byUrl.set(url, { key: `p:${url}`, kind: 'project', member, project })
       else if (first.member.id !== member.id && !first.coOwners?.some((m) => m.id === member.id))
         first.coOwners = [...(first.coOwners ?? []), member]
     }
   }
   return [...byUrl.values()]
+}
+
+/** '2026-12-29' -> '29/12/2026' */
+export const showDate = (day: string): string => day.split('-').reverse().join('/')
+
+export const showPoints = (points: number): string => `${points.toLocaleString('vi-VN')} point`
+
+export const ORDERS = [
+  { id: 'default', label: 'Thứ tự gốc' },
+  { id: 'high', label: 'Point cao trước' },
+  { id: 'low', label: 'Point thấp trước' },
+  { id: 'min1000', label: 'Từ 1.000 point', min: 1000 },
+  { id: 'min5000', label: 'Từ 5.000 point', min: 5000 },
+] as const
+export type Order = (typeof ORDERS)[number]['id']
+
+/** Sorted or filtered by points; a project counts with its highest builder. Unknown points come last. */
+export function orderItems(items: BoardItem[], order: Order): BoardItem[] {
+  if (order === 'default') return items
+  const points = (item: BoardItem) => Math.max(...[item.member, ...(item.coOwners ?? [])].map((m) => m.points ?? -1))
+  const rule = ORDERS.find((o) => o.id === order)
+  const min = rule && 'min' in rule ? rule.min : undefined
+  return items
+    .filter((item) => min === undefined || points(item) >= min)
+    .sort((a, b) => {
+      const [p, q] = [points(a), points(b)]
+      if (p < 0 || q < 0) return q - p
+      return order === 'low' ? p - q : q - p
+    })
 }
 
 /** Every builder of a project, for display. */

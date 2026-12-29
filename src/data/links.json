@@ -1,0 +1,472 @@
+{
+  "checkedAt": "2026-12-29",
+  "links": {
+    "2048.io.vn": {
+      "status": "alive",
+      "http": 200
+    },
+    "365lucky-vn.vercel.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "365 Lucky: mỗi ngày quay một con số may mắn từ 1 đến 365 và tiết kiệm bằng USDC trên Arc Testnet. Đây là mạng thử nghiệm, không dùng tiền thật."
+    },
+    "agentloan.vercel.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "Lend and borrow on Arc Network"
+    },
+    "amonixwallet.com": {
+      "status": "alive",
+      "http": 200,
+      "about": "Manage assets, payments and everyday settlement in one place."
+    },
+    "apa-rosy-phi.vercel.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "Collateralized lending on Arc Testnet with automated recurring payments. Deposit cirBTC, borrow USDC, and let the Auto-Pay Agent handle your bills."
+    },
+    "arc-ecosystem.vercel.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "Arc Ecosystem — DeFi on Arc Network: swap, bridge, lend, perps, payments and more."
+    },
+    "arc-news.vercel.app/en": {
+      "status": "alive",
+      "http": 200,
+      "about": "News and data on the Arc ecosystem"
+    },
+    "arc-nexus-hub.vercel.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "A professional stablecoin operations console for Arc swaps, CCTP bridging, and Circle Gateway unified balance flows."
+    },
+    "arc-usdc-payment-live-demo.netlify.app": {
+      "status": "alive",
+      "http": 200
+    },
+    "arc.cleanprivacy.org": {
+      "status": "dead",
+      "http": null
+    },
+    "arc1pay.vercel.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "Arc Pay: send, request and gift USDC on Arc. Invoices, shop QR, bridge, swap and fundraisers in one place."
+    },
+    "arcbuilder.vercel.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "Built in Vietnam. Connected to the global onchain economy. Explore Arc builders, contributions and the Status Architect card."
+    },
+    "arcescrow.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "Turn any deal into a link you can send in one message. Secure escrow on Arc Network, settled in USDC."
+    },
+    "architectbubbles.netlify.app": {
+      "status": "alive",
+      "http": 200
+    },
+    "archub-swart.vercel.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "One USDC balance. Spend it on Arc. A non-custodial app on Circle Gateway."
+    },
+    "arcmap-final.vercel.app": {
+      "status": "dead",
+      "http": 404
+    },
+    "arcnest-home.pages.dev": {
+      "status": "alive",
+      "http": 200,
+      "about": "ArcNest is a mobile-first group expense and USDC payment app built on Arc for splitting shared costs and paying balances."
+    },
+    "arcqrpay-lyart.vercel.app": {
+      "status": "alive",
+      "http": 200
+    },
+    "arcstation.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "Pay Links, Escrow, Payroll and Tip — powered by Circle USDC on Arc."
+    },
+    "arcstream-spoodiezs-projects.vercel.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "Stream USDC payments in real-time. Pay as you earn, withdraw anytime. Built on Arc Testnet."
+    },
+    "arctask-pay.vercel.app": {
+      "status": "alive",
+      "http": 200
+    },
+    "arenaiss.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "Test AI agents on practical tasks and safety rules. Play live pair matches, buy or sell agents that pass evaluation, and explore upcoming tournaments on Arena ISS."
+    },
+    "arklake.site": {
+      "status": "alive",
+      "http": 200,
+      "about": "Create invoices, receive payments and pay with stablecoins through a simple experience built on Arc."
+    },
+    "aura-dca.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "An LLM-driven daily dollar-cost-averaging agent on Arc Testnet. Connect your wallet to view your Arc balance and the agent's live on-chain track record."
+    },
+    "aurafin.xyz": {
+      "status": "alive",
+      "http": 200
+    },
+    "auraon.xyz": {
+      "status": "alive",
+      "http": 200
+    },
+    "boarcpay.vercel.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "AI-powered USDC payments on Arc testnet. Log in with email, get a wallet, and pay by typing."
+    },
+    "bubblearc.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "Just type \"send 100 USDC to Mike\" - Bubble handles the rest. Powered by Arc and Circle."
+    },
+    "cerealai.netlify.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "CerealAI is cereal formulated by an AI system and tasted by a human before it ships. Take a 60-second quiz to get a blend matched to your goal — energy, protein, gut health, or focus."
+    },
+    "chaospayment.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "Create payment requests and settle USDC payments on Arc with predictable fees and fast finality."
+    },
+    "clearcycleapp.netlify.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "Clearcycle nets what companies owe each other every cycle and settles only the difference in USDC on Arc."
+    },
+    "crapay.xyz": {
+      "status": "alive",
+      "http": 200
+    },
+    "creatorhub.best": {
+      "status": "alive",
+      "http": 200,
+      "about": "Buy and sell designs, templates, photos, fonts and code for USDC on Arc. Escrow protected, with verified ratings."
+    },
+    "darkroute.top": {
+      "status": "alive",
+      "http": 200,
+      "about": "Escort. Fight. Survive. Multiplayer PvP, earn tokens, own NFT characters. Built on the Arc Network."
+    },
+    "decharity.com": {
+      "status": "alive",
+      "http": 200
+    },
+    "defirecipes.com": {
+      "status": "alive",
+      "http": 200,
+      "about": "Automated DeFi workflow recipes on Arc Network. USDC auto-compounding, recurring DCA, and more — keyless, non-custodial, powered by session key delegation."
+    },
+    "exerlayer.vercel.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "Stablecoin-native invoice payment infrastructure with sub-second settlement on Arc L1, Circle CCTP V2 cross-chain bridge, and autonomous AI agent autopay."
+    },
+    "ezwallet.cash": {
+      "status": "alive",
+      "http": 200,
+      "about": "Send, receive and swap USDC, EURC and cirBTC with just an email and a 6-digit PIN. No seed phrase, no separate gas token – fees are paid in USDC on Arc Mainnet."
+    },
+    "fimo-pay-v0.vercel.app": {
+      "status": "alive",
+      "http": 200
+    },
+    "float-arc.vercel.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "SMEs get paid today, not in 90 days. Invoice factoring on Arc."
+    },
+    "flow-lock-gamma.vercel.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "Lock USDC into performance-tiered engagements. Providers earn based on attested service quality — automatically, onchain."
+    },
+    "flowlend.finance": {
+      "status": "alive",
+      "http": 200
+    },
+    "flowusdapp.vercel.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "Modern USDC Wallet"
+    },
+    "flux-agent.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "Your AI Crypto Agent on Arc Testnet"
+    },
+    "fundline.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "Fundline is a freelance desk settled in USDC. Run AI workflows to do the work, invoice clients to get paid, and pay your team, all wallet to wallet with on-chain proof."
+    },
+    "fusepay.space": {
+      "status": "alive",
+      "http": 200
+    },
+    "getblockbond.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "BlockBond — Your Web3 growth, media and marketing partner in Vietnam. Connecting global projects with local communities."
+    },
+    "getsettle.vercel.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "Work done. Payment guaranteed."
+    },
+    "gigawork.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "One Prompt → Autonomous Execution → One Report."
+    },
+    "gigsescrow.com": {
+      "status": "alive",
+      "http": 200,
+      "about": "GigsEscrow (gigsescrow.com): wallet-signed marketplace on Arc Testnet settled in USDC. Files, escrow services, jobs, and token lots."
+    },
+    "github.com/bearbaba/arcliquid": {
+      "status": "alive",
+      "http": 200,
+      "about": "Permissionless Stablecoin Money Market on Arc L1 - Hackathon Project"
+    },
+    "github.com/konamibuilder/veloce-finance-v1": {
+      "status": "alive",
+      "http": 200,
+      "about": "AI-powered DeFi Yield Optimizer on Arc L1 Testnet."
+    },
+    "github.com/ngoclink55/arc-usdc-demo": {
+      "status": "alive",
+      "http": 200
+    },
+    "github.com/thaihonghoa/merrily": {
+      "status": "alive",
+      "http": 200
+    },
+    "gnomi.fun": {
+      "status": "alive",
+      "http": 200,
+      "about": "Gnomi.fun — fair meme launches on Gno.land. Bonding curve, graduate to Gnoswap."
+    },
+    "hdowallet.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "Send, bridge and swap USDC on Arc, with live market prices."
+    },
+    "hedgora.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "Loan protection on Arc: programmable risk policies and USDC or EURC reserves. Arc Testnet build, not audited."
+    },
+    "heypayna.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "Chatbox-first demo for agentic stablecoin payments on Arc and Circle Gateway."
+    },
+    "hushcash.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "Send. Claim. Own. Privately."
+    },
+    "keryx.cc": {
+      "status": "alive",
+      "http": 200,
+      "about": "For researchers, builders and writers: turn a question into a cited answer with visible source decisions and spending limits. Try Keryx's sponsored public trial; eligibility and usage limits apply."
+    },
+    "loomon.vercel.app/app": {
+      "status": "alive",
+      "http": 200,
+      "about": "Discover Vietnamese ceramics, refine your custom souvenir with an agent, and place a USDC order on Arc."
+    },
+    "lootclaim.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "Deposit USDC into escrow and share a claim link. Anyone can claim USDC instantly — no pre-existing wallet required."
+    },
+    "luckydraw-98.netlify.app": {
+      "status": "dead",
+      "http": 401
+    },
+    "luckypot.cc": {
+      "status": "alive",
+      "http": 200,
+      "about": "Deposit USDC, hold it through a full epoch – Monday to Monday – and you're in the draw. The winners take the week's yield; everyone else loses nothing, their full principal remains intact."
+    },
+    "lumenfi.pages.dev": {
+      "status": "alive",
+      "http": 200,
+      "about": "LumenFi is an Arc Testnet workspace for stablecoin swaps, liquidity, lending, bridge preparation, and read-only account guidance."
+    },
+    "makotowallet.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "Makoto is a non-custodial AI agent wallet for stablecoins on Arc. Ask in plain words, review every step, approve in your own wallet."
+    },
+    "memeroast.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "AI meme and social entertainment agent on Arc Testnet."
+    },
+    "mermail.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "Email and wallet infrastructure for AI agents. Build with dedicated inboxes, API and MCP access, and optional Agent Wallet for controlled payments."
+    },
+    "mironpay.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "A USDC wallet that works like a messaging app. No seed phrase. No gas token. Sign in with Google, confirm with a PIN. Built on Arc."
+    },
+    "mochiro.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "Mochiro is a free 3D endless runner you play in the browser. Dash through traffic, chain combos, complete missions and climb the global leaderboard on Arc."
+    },
+    "moonsafe.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "Your personal finance agent for Web3: know your cash flow, build a USDC emergency fund, balance your assets, then unlock investing."
+    },
+    "ninjaverse.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "Ninjaverse returns as a top-down pixel RPG. Meet a friend at the red bridge, then race through the lantern-lit gate to the koi pond in Sakura Grove."
+    },
+    "onchain-agent.netlify.app": {
+      "status": "alive",
+      "http": 200
+    },
+    "paidproofx.click": {
+      "status": "alive",
+      "http": 200,
+      "about": "Ratings for AI agent services that only wallets that paid can leave. Verified-buyer scores on Arc Testnet."
+    },
+    "pianopal.xyz": {
+      "status": "alive",
+      "http": 200
+    },
+    "prizee.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "Prizee raffle giveaway on-chain"
+    },
+    "resolvesignal.com": {
+      "status": "alive",
+      "http": 200,
+      "about": "Give your agent the current evidence, constraints and available actions. ResolveSignal returns one structured next-action recommendation. Your agent keeps control of execution."
+    },
+    "sabi-arc.vercel.app": {
+      "status": "alive",
+      "http": 200
+    },
+    "seatlock-jn.netlify.app": {
+      "status": "alive",
+      "http": 200
+    },
+    "shinyfi.site": {
+      "status": "alive",
+      "http": 200,
+      "about": "Stake USDC or EURC, earn protocol revenue, and borrow without unstaking on Arc Testnet."
+    },
+    "sluiceapi.vercel.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "Prefunded wallets, spending policies and off-chain vouchers. Built for agents on Arc."
+    },
+    "smas-wallet.vercel.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "Arc Wallet dApp — Send, Bridge, Swap USDC across chains with unified balance on Arc Testnet"
+    },
+    "solo-pay.vercel.app/payment-requests": {
+      "status": "alive",
+      "http": 200,
+      "about": "Create payment requests, swap USDC ↔ EURC, and bridge across chains on Arc Testnet"
+    },
+    "src-weld-alpha.vercel.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "The premier NFT Marketplace on Arc Network. Mint, buy & sell NFTs with USDC — lightning-fast finality, zero gas surprises."
+    },
+    "stabioflow.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "Move. Earn. Swap. Flows."
+    },
+    "storescope-ai.vercel.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "Transform shelf images into structured business intelligence. AI-powered product detection, SKU classification, and retail analytics for FMCG teams."
+    },
+    "style-lock-dusky.vercel.app": {
+      "status": "alive",
+      "http": 200
+    },
+    "subone-wallet-v11.vercel.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "SubOne: ví USDC và escrow cho freelancer Việt Nam nhận thanh toán quốc tế trên Arc. Đăng nhập bằng Passkey, phí escrow 0.5%."
+    },
+    "taptip.fun": {
+      "status": "alive",
+      "http": 200,
+      "about": "Tip and gift money as fast as a handshake"
+    },
+    "testnet.groupdeal.tech": {
+      "status": "alive",
+      "http": 200,
+      "about": "Buy digital products together on Arc Testnet. Commit USDC, follow group prices, access resources and manage rebates or refunds under each deal’s terms."
+    },
+    "tidepoolfx.netlify.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "Testnet demo: swap USDC and EURC, borrow USDC against test collateral, and check USYC access on Arc Testnet. Test tokens only."
+    },
+    "toura.top": {
+      "status": "alive",
+      "http": 200,
+      "about": "Toura — AI travel planner that pays each place in USDC only when you arrive"
+    },
+    "triparc.online": {
+      "status": "alive",
+      "http": 200,
+      "about": "Collect trip money, track live status, and wrap the recap in one calmer editorial trip workspace."
+    },
+    "verofi.vercel.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "Vero is a risk-first yield platform on Arc Mainnet. Compare Morpho vaults with the evidence behind each, then deposit from your own wallet. Risk First. Capital Always."
+    },
+    "vietphin.netlify.app": {
+      "status": "dead",
+      "http": 401
+    },
+    "vitael.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "A non-custodial AI command center for lending, borrowing, swaps, liquidity and bridging on Arc Network."
+    },
+    "web-self-nine-65.vercel.app": {
+      "status": "alive",
+      "http": 200,
+      "about": "Intent-driven finance built on Arc Network™ — visual Swap, Bridge, and Send pipelines"
+    },
+    "zaroat.xyz": {
+      "status": "alive",
+      "http": 200,
+      "about": "Stake USDC on Arc and receive rUSDC, a liquid token that grows in value as rewards stream in."
+    }
+  }
+}

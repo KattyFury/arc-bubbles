@@ -1,5 +1,8 @@
 // API: submissions, approved additions, project icons. Static files are served by Cloudflare; only /api/* reaches this worker.
+import { merge, type Additions } from '../src/data/merge'
 import roster from '../src/data/members.json'
+import type { RawMember, RawProject } from '../src/data/types'
+import { urlKey } from '../src/lib/favicon'
 
 interface Statement {
   bind(...values: unknown[]): Statement
@@ -96,7 +99,9 @@ async function icon(domain: string, env: Env, ctx: ExecutionContext): Promise<Re
   const listed =
     roster.members.some((m) => m.projects.some((p) => host(p.url) === domain)) ||
     (domain.includes('.') &&
-      (await env.DB.prepare("SELECT 1 FROM submissions WHERE status = 'approved' AND data LIKE ? LIMIT 1")
+      (await env.DB.prepare(
+        "SELECT 1 FROM submissions WHERE status = 'approved' AND data LIKE ?1 UNION ALL SELECT 1 FROM changes WHERE new_url LIKE ?1 OR data LIKE ?1 LIMIT 1",
+      )
         .bind(`%${domain}%`)
         .first()) !== null)
   if (!listed) return json({ error: 'not_found' }, 404)
@@ -153,12 +158,52 @@ async function knownMember(memberId: string | null, env: Env): Promise<boolean> 
   )
 }
 
+interface NewRow {
+  kind: string
+  memberId: string | null
+  data: RawMember & RawProject
+}
+
+const lastPart = (url?: string) => urlKey(url ?? '').split(/[/?#]/).pop() ?? ''
+/** The part of an Arc House link that names the person; '' for a link that names nobody (/home/profile). */
+const arcHouseId = (url?: string) => /\/users\/([^/?#]+)/i.exec(url ?? '')?.[1]?.toLowerCase() ?? ''
+
+const samePerson = (a: RawMember, b: RawMember) =>
+  (lastPart(a.x) !== '' && lastPart(a.x) === lastPart(b.x)) ||
+  (arcHouseId(a.arcHouse) !== '' && arcHouseId(a.arcHouse) === arcHouseId(b.arcHouse)) ||
+  (a.name ?? '').trim().toLowerCase() === (b.name ?? '').trim().toLowerCase()
+
+const hasLink = (projects: RawProject[] | undefined, url?: string) =>
+  (projects ?? []).some((p) => urlKey(p.url ?? '') === urlKey(url ?? ''))
+
+/** One project per link and builder: is this one already on the board? */
+async function onBoard(row: NewRow, env: Env): Promise<boolean> {
+  if (row.kind === 'edit') return false
+  const members = merge(roster, await approved(env)).members ?? []
+  if (row.kind === 'project') return hasLink(members.find((m) => m.id === row.memberId)?.projects, row.data.url)
+  return members.some((m) => samePerson(m, row.data) && hasLink(m.projects, row.data.projects?.[0]?.url))
+}
+
+/** The same thing already waits in /admin. */
+async function isPending(row: NewRow, env: Env): Promise<boolean> {
+  const { results } = await env.DB.prepare("SELECT member_id, data FROM submissions WHERE status = 'pending' AND kind = ?")
+    .bind(row.kind)
+    .all()
+  return (results as { member_id: string | null; data: string }[]).some((r) => {
+    if (r.member_id !== row.memberId) return false
+    if (row.kind === 'edit') return r.data === JSON.stringify(row.data)
+    const data = JSON.parse(r.data) as RawMember & RawProject
+    if (row.kind === 'project') return urlKey(data.url ?? '') === urlKey(row.data.url ?? '')
+    return samePerson(data, row.data) && hasLink(data.projects, row.data.projects?.[0]?.url)
+  })
+}
+
 const X_URL = /^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}$/
 
 /** A visitor's new person, new project or profile edit. It waits in /admin until approved. */
 async function createSubmission(request: Request, env: Env): Promise<Response> {
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null
-  let row: { kind: string; memberId: string | null; data: unknown } | null = null
+  let row: NewRow | null = null
   if (body?.kind === 'person') {
     const p = (body.person ?? {}) as Record<string, unknown>
     const name = text(p.name, 80)
@@ -188,7 +233,9 @@ async function createSubmission(request: Request, env: Env): Promise<Response> {
       (!p.x || X_URL.test(x ?? '')) &&
       (!p.arcHouse || arcHouse)
     if (valid && (await knownMember(memberId, env))) {
-      row = { kind: 'edit', memberId, data: { name, x: x ?? undefined, arcHouse: arcHouse ?? undefined, projects } }
+      const urls = projects.map((p) => urlKey(p!.url))
+      if (new Set(urls).size < urls.length) return json({ error: 'duplicate' }, 409)
+      row = { kind: 'edit', memberId, data: { name, x: x ?? undefined, arcHouse: arcHouse ?? undefined, projects: projects as RawProject[] } }
     }
   }
   if (!row) return json({ error: 'bad_request' }, 400)
@@ -199,6 +246,7 @@ async function createSubmission(request: Request, env: Env): Promise<Response> {
     .bind(ip, now - 3_600_000)
     .first<{ n: number }>()
   if ((recent?.n ?? 0) >= MAX_PER_HOUR) return json({ error: 'too_many' }, 429)
+  if ((await isPending(row, env)) || (await onBoard(row, env))) return json({ error: 'duplicate' }, 409)
 
   await env.DB.prepare(
     "INSERT INTO submissions (kind, member_id, data, status, ip_hash, created_at) VALUES (?, ?, ?, 'pending', ?, ?)",
@@ -218,11 +266,11 @@ interface SubmissionRow {
 }
 
 /** Approved additions, merged into the board by every visitor. */
-async function additions(env: Env): Promise<Response> {
+async function approved(env: Env): Promise<Additions> {
   const { results } = await env.DB.prepare(
     "SELECT id, kind, member_id, data FROM submissions WHERE status = 'approved' ORDER BY id",
   ).all()
-  const people: unknown[] = []
+  const people: RawMember[] = []
   for (const r of results as SubmissionRow[]) {
     if (r.kind === 'person') people.push({ ...(JSON.parse(r.data) as object), id: `sub-${r.id}` })
   }
@@ -233,7 +281,7 @@ async function additions(env: Env): Promise<Response> {
     const row = c as Record<string, unknown>
     return { ...row, data: row.data ? JSON.parse(String(row.data)) : undefined }
   })
-  return Response.json({ people, projects: [], changes }, { headers: { 'cache-control': 'no-store' } })
+  return { people, changes: changes as unknown as Additions['changes'] }
 }
 
 export default {
@@ -241,7 +289,7 @@ export default {
     const { pathname, searchParams } = new URL(request.url)
     if (pathname === '/api/icon' && request.method === 'GET') return icon(searchParams.get('domain') ?? '', env, ctx)
     if (pathname === '/api/submit' && request.method === 'POST') return createSubmission(request, env)
-    if (pathname === '/api/additions' && request.method === 'GET') return additions(env)
+    if (pathname === '/api/additions' && request.method === 'GET') return json(await approved(env))
 
     if (pathname.startsWith('/api/admin/')) {
       if (!env.ADMIN_PASSWORD || request.headers.get('authorization') !== `Bearer ${encodeURIComponent(env.ADMIN_PASSWORD)}`) {
@@ -259,6 +307,8 @@ export default {
           .bind(Number(sub[1]))
           .first<{ kind: string; member_id: string; data: string }>()
         if (!row) return json({ error: 'not_found' }, 404)
+        const data = JSON.parse(row.data) as RawMember & RawProject
+        if (await onBoard({ kind: row.kind, memberId: row.member_id, data }, env)) return json({ error: 'duplicate' }, 409)
         if (row.kind !== 'person') {
           await env.DB.prepare("INSERT INTO changes (member_id, url, action, data, created_at) VALUES (?, '', ?, ?, ?)")
             .bind(row.member_id, row.kind === 'edit' ? 'replace' : 'add', row.data, Date.now())

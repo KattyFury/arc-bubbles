@@ -48,6 +48,7 @@ const SENT = 'Đã gửi. Admin duyệt xong sẽ hiện trên bảng.'
 /** True when sent; shows the error otherwise. */
 function sent(result: SubmitResult): boolean {
   if (result === 'ok') toast.success(SENT)
+  else if (result === 'duplicate') toast.error('Dự án này của builder này đã có hoặc đang chờ duyệt.')
   else toast.error(result === 'too_many' ? 'Bạn đã gửi nhiều lần. Thử lại sau 1 giờ.' : 'Không gửi được. Thử lại sau.')
   return result === 'ok'
 }
@@ -80,7 +81,7 @@ function PersonForm({ roster, onDone }: { roster: Roster; onDone: () => void }) 
     const arcLink = arcHouse.trim() ? safeHref(arcHouse) : undefined
     if (arcHouse.trim() && !arcLink) next.arcHouse = 'Nhập link Arc House hợp lệ.'
     validateProject(pName, pUrl, next, 'p')
-    const existing = roster.everyone.find(
+    const existing = roster.builders.find(
       (m) =>
         (xUrl && handleOf(m.x) === handleOf(xUrl)) ||
         (arcLink && slugOf(arcLink) !== undefined && slugOf(m.arcHouse) === slugOf(arcLink)),
@@ -140,8 +141,8 @@ function PersonForm({ roster, onDone }: { roster: Roster; onDone: () => void }) 
 
 function ProjectForm({ roster, onDone }: { roster: Roster; onDone: () => void }) {
   const sorted = useMemo(
-    () => [...roster.everyone].sort((a: Member, b: Member) => a.name.localeCompare(b.name)),
-    [roster.everyone],
+    () => [...roster.builders].sort((a: Member, b: Member) => a.name.localeCompare(b.name)),
+    [roster.builders],
   )
   const [memberId, setMemberId] = useState('')
   const [pName, setPName] = useState('')
@@ -153,7 +154,7 @@ function ProjectForm({ roster, onDone }: { roster: Roster; onDone: () => void })
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     const next: Errors = {}
-    const member = roster.everyone.find((m) => m.id === memberId)
+    const member = roster.builders.find((m) => m.id === memberId)
     if (!member) next.member = 'Chọn một người.'
     validateProject(pName, pUrl, next, 'p')
     if (logo.trim() && !safeHref(logo)) next.logo = 'Nhập link ảnh hợp lệ.'

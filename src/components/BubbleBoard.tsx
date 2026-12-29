@@ -5,11 +5,11 @@ import {
   type Simulation,
   type SimulationNodeDatum,
 } from 'd3-force'
-import { ownerNames, type BoardItem, type ViewMode } from '@/data/types'
+import { ownerNames, showPoints, type BoardItem } from '@/data/types'
 import MemberBubble from './MemberBubble'
 import ProjectBubble from './ProjectBubble'
 import AddBubble from './AddBubble'
-import { circleSize, LABEL_H, PROJECT_LABEL_H } from './bubbleMetrics'
+import { circleSize } from './bubbleMetrics'
 import { boardLayout, placeBubbles } from './boardLayout'
 
 interface SimNode extends SimulationNodeDatum {
@@ -22,7 +22,6 @@ interface SimNode extends SimulationNodeDatum {
 }
 
 interface Props {
-  mode: ViewMode
   /** Items currently visible after search and filters. */
   items: BoardItem[]
   /** Item count of the whole view; keeps bubble size stable while filtering. */
@@ -44,7 +43,6 @@ function prefersReducedMotion(): boolean {
 }
 
 export default function BubbleBoard({
-  mode,
   items,
   total,
   paused,
@@ -77,7 +75,6 @@ export default function BubbleBoard({
   const { compact, cell } = grid
   const stageW = box.w
   const stageH = box.h
-  const labelH = mode === 'projects' ? PROJECT_LABEL_H : LABEL_H
   const addKeys = compact ? CORNERS.slice(0, 1) : CORNERS
 
   useEffect(() => {
@@ -113,7 +110,7 @@ export default function BubbleBoard({
     const sim = forceSimulation<SimNode>(nodes)
       .velocityDecay(0.4)
       .force('float', float)
-      .force('collide', forceCollide<SimNode>(circleSize(cell, false, labelH) / 2 + 2).strength(1))
+      .force('collide', forceCollide<SimNode>(circleSize(cell, false) / 2 + 2).strength(1))
       .alphaTarget(pausedRef.current ? 0 : 0.012)
       .on('tick', () => {
         for (const n of nodes) {
@@ -127,7 +124,7 @@ export default function BubbleBoard({
       simRef.current = null
     }
     // addKeys follows compact, which is part of grid.
-  }, [items, cell, stageW, stageH, reduced, grid, labelH])
+  }, [items, cell, stageW, stageH, reduced, grid])
 
   useEffect(() => {
     pausedRef.current = paused
@@ -142,8 +139,8 @@ export default function BubbleBoard({
       <div data-stage data-compact={compact || undefined} className="relative w-full" style={{ height: stageH || '100%' }}>
         {items.map((item) => {
           const label = item.project
-            ? `${item.project.name}, của ${ownerNames(item)}`
-            : `${item.member.name}, ${item.member.projects.length} dự án`
+            ? `${item.project.name}, của ${ownerNames(item)}${item.project.linkStatus === 'dead' ? ', link không mở được' : ''}`
+            : `${item.member.name}, ${item.member.projects.length} dự án${item.member.points === undefined ? '' : `, ${showPoints(item.member.points)}`}`
           return (
             <div
               key={item.key}
@@ -196,7 +193,7 @@ export default function BubbleBoard({
             className="bubble-cell"
             style={{ width: cell, height: cell, transform: 'translate3d(-999px,-999px,0)' }}
           >
-            <AddBubble cell={cell} compact={compact} labelH={labelH} onClick={onAdd} />
+            <AddBubble cell={cell} compact={compact} onClick={onAdd} />
           </div>
         ))}
       </div>

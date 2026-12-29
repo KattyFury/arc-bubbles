@@ -1,13 +1,13 @@
 /** Offset-row grid that fills the board: the biggest cell at which everyone fits without scrolling. */
 import { COMPACT_W, MAX_CELL } from './bubbleMetrics'
 
-/** Below this cell size names are unreadable, so the board drops them. */
+/** Below this cell size two label lines leave too little circle: the board turns compact. */
 const MIN_NAMED = 70
 /** Stars hang a little below the last row. */
 const BOTTOM = 6
 
 export interface Grid {
-  /** No names, one + bubble, honeycomb. */
+  /** Name only, one + bubble. */
   compact: boolean
   cell: number
   cols: number
@@ -19,14 +19,12 @@ export interface Grid {
 
 function fit(count: number, width: number, height: number, compact: boolean): Grid {
   const room = height - BOTTOM
-  // Honeycomb rows interlock; named rows may not, or circles would cover the names above.
-  const step = compact ? 0.866 : 1
   let cell = 0
   let cols = 1
   for (let c = 1; c <= 80; c++) {
     const rows = Math.ceil(count / c)
     // Odd rows are shifted by half a cell.
-    const size = Math.min(width / (c + 0.5), room / ((rows - 1) * step + 1), MAX_CELL)
+    const size = Math.min(width / (c + 0.5), room / rows, MAX_CELL)
     if (size > cell) {
       cell = size
       cols = c
@@ -36,12 +34,12 @@ function fit(count: number, width: number, height: number, compact: boolean): Gr
   const rows = Math.ceil(count / cols)
   // Spare room spreads the bubbles out, up to a limit.
   const spread = compact ? 1 : 1.3
-  const pitch = Math.max(cell * step, Math.min(cell * spread, (room - cell) / Math.max(rows - 1, 1)))
+  const pitch = Math.max(cell, Math.min(cell * spread, (room - cell) / Math.max(rows - 1, 1)))
   const pitchX = Math.max(cell, Math.min(cell * spread, width / (cols + 0.5)))
   return { compact, cell, cols, pitchX, pitch, height }
 }
 
-/** `total` bubbles plus the + bubbles: `adds` of them with names, one on a compact board. */
+/** `total` bubbles plus the + bubbles: `adds` of them, one on a compact board. */
 export function boardLayout(total: number, adds: number, width: number, height: number): Grid {
   if (width >= COMPACT_W) {
     const named = fit(total + adds, width, height, false)

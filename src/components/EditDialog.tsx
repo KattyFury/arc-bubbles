@@ -50,7 +50,8 @@ export default function EditDialog({ member, onClose }: { member: Member; onClos
       }),
     }).catch(() => null)
     if (res?.ok) return setState('sent')
-    setError(res?.status === 429 ? 'Bạn đã gửi nhiều lần. Thử lại sau 1 giờ.' : 'Không gửi được. Thử lại sau.')
+    if (res?.status === 409) setError('Có dự án trùng link, hoặc bản sửa này đang chờ duyệt.')
+    else setError(res?.status === 429 ? 'Bạn đã gửi nhiều lần. Thử lại sau 1 giờ.' : 'Không gửi được. Thử lại sau.')
     setState('idle')
   }
 

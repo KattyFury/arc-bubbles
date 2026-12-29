@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Star } from 'lucide-react'
-import type { Member } from '@/data/types'
+import { showPoints, type Member } from '@/data/types'
 import { initialsOf, tileColor } from '@/lib/favicon'
-import { circleSize, LABEL_H, rimSize, starMetrics } from './bubbleMetrics'
+import { circleSize, LABEL_H, nameFont, ownerFont, rimSize, starMetrics } from './bubbleMetrics'
 
 interface Props {
   member: Member
@@ -45,7 +45,7 @@ export default function MemberBubble({ member, cell, compact = false }: Props) {
   const showImage = Boolean(member.avatar) && !broken
 
   return (
-    <div className={`flex flex-col items-center ${compact ? 'justify-center' : ''}`} style={{ width: cell, height: compact ? cell : undefined }}>
+    <div className="flex flex-col items-center" style={{ width: cell }}>
       <div className="relative" style={{ width: d, height: d }}>
         <div className="soap h-full w-full" style={{ padding: rimSize(d) }}>
           <div className="h-full w-full overflow-hidden rounded-full" style={{ background: tileColor(member.id) }}>
@@ -71,12 +71,18 @@ export default function MemberBubble({ member, cell, compact = false }: Props) {
         </div>
         <TierStars tier={member.tier} d={d} />
       </div>
-      {compact ? null : (
-        <span
-          className="mt-1.5 block max-w-full truncate px-1 text-center font-bold leading-tight text-arc-ink"
-          style={{ fontSize: cell < 84 ? 10 : cell < 140 ? 12 : 15, height: LABEL_H - 6 }}
-        >
+      {compact ? (
+        <span className="mt-1 block w-full truncate px-0.5 text-center font-bold text-arc-ink" style={{ fontSize: nameFont(cell), lineHeight: 1.3 }}>
           {member.name}
+        </span>
+      ) : (
+        <span className="mt-1.5 block w-full px-1 text-center leading-tight" style={{ height: LABEL_H - 6 }}>
+          <span className="block truncate font-bold text-arc-ink" style={{ fontSize: nameFont(cell) }}>
+            {member.name}
+          </span>
+          <span className="block truncate font-semibold tabular-nums text-arc-subtle" style={{ fontSize: ownerFont(cell) }}>
+            {member.points === undefined ? null : showPoints(member.points)}
+          </span>
         </span>
       )}
     </div>

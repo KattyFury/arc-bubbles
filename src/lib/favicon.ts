@@ -15,6 +15,14 @@ export function safeHref(raw: string): string | undefined {
   }
 }
 
+/** The same site written differently (http, www, trailing slash, case) gives the same key. */
+export const urlKey = (raw: string): string =>
+  raw
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\/(www\.)?/, '')
+    .replace(/[/?#]+$/, '')
+
 export function domainOf(raw: string): string {
   try {
     return new URL(normalizeUrl(raw)).hostname.replace(/^www\./, '')

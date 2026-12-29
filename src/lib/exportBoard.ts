@@ -1,6 +1,6 @@
 // Draws the board as it is arranged on screen (the whole scroll height) into a PNG and downloads it.
-import { ownerNames, type BoardItem } from '@/data/types'
-import { circleSize, LABEL_H, ownerFont, PROJECT_LABEL_H, rimSize, starMetrics } from '@/components/bubbleMetrics'
+import { ownerNames, showPoints, type BoardItem } from '@/data/types'
+import { circleSize, LABEL_H, nameFont, ownerFont, rimSize, starMetrics } from '@/components/bubbleMetrics'
 import { domainOf, initialsOf, tileColor } from './favicon'
 
 const SCALE = 2
@@ -63,6 +63,16 @@ function fit(ctx: CanvasRenderingContext2D, text: string, width: number): string
   return `${cut}…`
 }
 
+/** The red "!" of a dead link (DeadMark.tsx). */
+function deadMark(ctx: CanvasRenderingContext2D, x: number, y: number, size: number) {
+  circle(ctx, x, y, size / 2)
+  ctx.fillStyle = '#c62f45'
+  ctx.fill()
+  ctx.fillStyle = '#ffffff'
+  ctx.font = `800 ${Math.round(size * 0.75)}px Nunito, sans-serif`
+  ctx.fillText('!', x, y)
+}
+
 function drawBubble(
   ctx: CanvasRenderingContext2D,
   item: BoardItem,
@@ -72,10 +82,10 @@ function drawBubble(
   cell: number,
   compact: boolean,
 ) {
-  const d = circleSize(cell, compact, item.project ? PROJECT_LABEL_H : LABEL_H)
+  const d = circleSize(cell, compact)
   const r = d / 2
   const cx = left + cell / 2
-  const cy = top + (compact ? cell / 2 : r)
+  const cy = top + r
   const name = item.project?.name ?? item.member.name
 
   const rim = ctx.createRadialGradient(cx, cy, 0, cx, cy, r)
@@ -115,14 +125,27 @@ function drawBubble(
     star(ctx, cx + radius * Math.cos(angle), cy + radius * Math.sin(angle), size / 2)
   }
 
-  if (compact) return
+  const dead = item.project?.linkStatus === 'dead'
+  const size1 = nameFont(cell)
+  if (compact) {
+    if (dead) deadMark(ctx, cx + r - 7, cy - r + 7, 14)
+    ctx.fillStyle = INK
+    ctx.font = `700 ${size1}px Nunito, sans-serif`
+    ctx.fillText(fit(ctx, name, cell - 4), cx, top + d + 4 + size1 * 0.65)
+    return
+  }
+  const mark = dead ? size1 + 4 : 0
   ctx.fillStyle = INK
-  ctx.font = `700 ${cell < 84 ? 10 : cell < 140 ? 12 : 15}px Nunito, sans-serif`
-  ctx.fillText(fit(ctx, name, cell - 8), cx, top + d + 6 + (LABEL_H - 6) / 2)
-  if (!item.project) return
+  ctx.font = `700 ${size1}px Nunito, sans-serif`
+  const line = fit(ctx, name, cell - 8 - mark)
+  const half = ctx.measureText(line).width / 2
+  const y = top + d + 16
+  ctx.fillText(line, cx - mark / 2, y)
+  if (dead) deadMark(ctx, cx + half + 2, y, size1)
+  const second = item.project ? ownerNames(item) : item.member.points === undefined ? '' : showPoints(item.member.points)
   ctx.fillStyle = SUBTLE
   ctx.font = `600 ${ownerFont(cell)}px Nunito, sans-serif`
-  ctx.fillText(fit(ctx, ownerNames(item), cell - 8), cx, top + d + PROJECT_LABEL_H - 7)
+  ctx.fillText(fit(ctx, second, cell - 8), cx, top + d + LABEL_H - 7)
 }
 
 export async function exportBoard(items: BoardItem[], title: string, subtitle: string): Promise<void> {

@@ -1,5 +1,5 @@
 // Builds the builder list as a Word file (.docx, also opens in Google Docs) and downloads it.
-import type { Member } from '@/data/types'
+import { showPoints, type Member } from '@/data/types'
 import { safeHref } from './favicon'
 
 const esc = (s: string) =>
@@ -80,8 +80,8 @@ export function buildersDocx(builders: Member[], title: string, subtitle: string
       run(m.name, '<w:b/>'),
       link('Arc House', m.arcHouse),
       link(`@${m.x?.split('/').pop() ?? ''}`, m.x),
-      ...m.projects.map((p) => link(p.name, p.url)),
-      run(m.points === undefined ? '–' : `${m.points.toLocaleString('vi-VN')} point`),
+      ...m.projects.map((p) => link(p.linkStatus === 'dead' ? `${p.name} (!)` : p.name, p.url)),
+      run(m.points === undefined ? '–' : showPoints(m.points)),
     ]
     return `<w:p><w:pPr><w:keepLines/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr><w:spacing w:after="100"/></w:pPr>${fields.join(run(' / ', '<w:color w:val="9AA8BD"/>'))}</w:p>`
   })

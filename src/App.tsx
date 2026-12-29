@@ -5,18 +5,22 @@ import ModeSwitch from '@/components/ModeSwitch'
 import Toolbar from '@/components/Toolbar'
 import AddDialog from '@/components/AddDialog'
 import EditDialog from '@/components/EditDialog'
-import { Camera, FileText } from 'lucide-react'
+import { ArrowDownWideNarrow, Camera, FileText } from 'lucide-react'
 import { toast } from 'sonner'
 import { exportBoard } from '@/lib/exportBoard'
 import { exportDocx } from '@/lib/exportDocx'
+import { deepLink, keyFromAddress } from '@/lib/deepLink'
 import { useRoster } from '@/data/useRoster'
 import {
   COMMUNITY,
   IS_SAMPLE,
+  ORDERS,
   buildItems,
   matchesQuery,
+  orderItems,
   type BoardItem,
   type Member,
+  type Order,
   type ViewMode,
 } from '@/data/types'
 
@@ -31,7 +35,9 @@ interface Active {
 }
 
 export default function App() {
-  const [mode, setMode] = useState<ViewMode>('people')
+  const [wanted, setWanted] = useState(keyFromAddress)
+  const [mode, setMode] = useState<ViewMode>(wanted?.startsWith('p:') ? 'projects' : 'people')
+  const [order, setOrder] = useState<Order>('default')
   const [query, setQuery] = useState('')
   const [tag, setTag] = useState<string | null>(null)
   const [active, setActive] = useState<Active | null>(null)
@@ -39,7 +45,7 @@ export default function App() {
   const [editing, setEditing] = useState<Member | null>(null)
   const [exporting, setExporting] = useState(false)
   const roster = useRoster()
-  const { builders } = roster
+  const { builders, loaded } = roster
   const projectCount = useMemo(() => buildItems(builders, 'projects').length, [builders])
   const allTags = useMemo(() => [...new Set(builders.flatMap((m) => m.tags))].sort(), [builders])
   const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
@@ -48,12 +54,11 @@ export default function App() {
   const all = useMemo(() => buildItems(builders, mode), [builders, mode])
   const visible = useMemo(
     () =>
-      all.filter(
-        (item) =>
-          matchesQuery(item, query) &&
-          (tag === null || item.member.tags.includes(tag)),
+      orderItems(
+        all.filter((item) => matchesQuery(item, query) && (tag === null || item.member.tags.includes(tag))),
+        order,
       ),
-    [all, query, tag],
+    [all, query, tag, order],
   )
 
   const shown = active && visible.some((v) => v.key === active.item.key) ? active : null
@@ -136,6 +141,23 @@ export default function App() {
     [cancelClose],
   )
 
+  // Opened from a shared link: show that card once everyone is on the board and the bubbles are in place.
+  useEffect(() => {
+    if (!wanted || !loaded) return
+    const timer = setTimeout(() => {
+      const item = all.find((v) => v.key === wanted)
+      const el = document.querySelector(`[data-key="${CSS.escape(wanted)}"]`)
+      if (item && el) setActive({ item, rect: el.getBoundingClientRect(), pinned: true })
+      setWanted(null)
+    }, 500)
+    return () => clearTimeout(timer)
+  }, [wanted, loaded, all])
+
+  // The address bar follows the pinned card, so it can be shared too.
+  useEffect(() => {
+    if (!wanted) history.replaceState(null, '', shown?.pinned ? deepLink(shown.item) : '/')
+  }, [wanted, shown])
+
   // Close the card on Escape and on outside press.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -162,7 +184,7 @@ export default function App() {
               Builder <span className="text-arc-accent">{COMMUNITY}</span>
             </h1>
             <p aria-live="polite" className="text-xs font-semibold leading-tight text-arc-subtle tabular-nums">
-              {query.trim() || tag !== null
+              {query.trim() || tag !== null || visible.length !== all.length
                 ? `${visible.length} kết quả`
                 : `${builders.length} builder · ${projectCount} dự án`}
             </p>
@@ -177,7 +199,6 @@ export default function App() {
 
       <main className="relative mt-2 flex min-h-0 flex-1 flex-col">
         <BubbleBoard
-          mode={mode}
           items={visible}
           total={all.length}
           paused={shown !== null}
@@ -195,7 +216,7 @@ export default function App() {
             <p className="text-sm text-arc-subtle text-pretty">
               {all.length === 0
                 ? 'Chưa có builder nào. Bấm + để thêm người đầu tiên.'
-                : 'Không có bong bóng nào khớp bộ lọc.'}
+                : 'Không có kết quả nào khớp bộ lọc.'}
             </p>
           </div>
         ) : null}
@@ -232,6 +253,29 @@ export default function App() {
             ) : null}
             {IS_SAMPLE ? 'Đang hiện dữ liệu mẫu. ' : ''}Bấm bong bóng + để thêm người hoặc dự án.
           </p>
+          <label
+            title="Sắp xếp theo point"
+            className={`soft relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 text-arc-ink focus-within:border-[#1e6df7] ${
+              order === 'default' ? 'border-white bg-white/80' : 'border-arc-accent bg-arc-surface'
+            }`}
+          >
+            <ArrowDownWideNarrow size={18} aria-hidden="true" />
+            <select
+              aria-label="Sắp xếp theo point"
+              value={order}
+              onChange={(e) => {
+                close()
+                setOrder(e.target.value as Order)
+              }}
+              className="absolute inset-0 cursor-pointer opacity-0"
+            >
+              {ORDERS.map((o) => (
+                <option key={o.id} value={o.id}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+          </label>
           <button
             type="button"
             onClick={() => void exportPicture()}

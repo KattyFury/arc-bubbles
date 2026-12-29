@@ -1,6 +1,9 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { ExternalLink, Pencil, X } from 'lucide-react'
-import { ownerNames, type BoardItem, type Member } from '@/data/types'
+import { ExternalLink, Link2, Pencil, X } from 'lucide-react'
+import { toast } from 'sonner'
+import { ownerNames, showDate, showPoints, type BoardItem, type Member, type Project } from '@/data/types'
+import { deepLink } from '@/lib/deepLink'
+import DeadMark from './DeadMark'
 import { domainOf, faviconUrl, initialsOf, safeHref, tileColor } from '@/lib/favicon'
 
 interface Props {
@@ -31,7 +34,7 @@ function ArcHouseStats({ member }: { member: Member }) {
         </>
       ) : null}
       {member.tier > 0 && member.points !== undefined ? ' · ' : null}
-      {member.points !== undefined ? `${member.points.toLocaleString('vi-VN')} point` : null}
+      {member.points !== undefined ? showPoints(member.points) : null}
     </p>
   )
 }
@@ -74,13 +77,19 @@ function ProjectIcon({ url, logo, name }: { url: string; logo?: string; name: st
   )
 }
 
-function LinkRow({ name, url }: { name: string; url: string }) {
+function LinkRow({ name, project }: { name: string; project: Project }) {
+  const { url } = project
+  const dead = project.linkStatus === 'dead'
   const href = safeHref(url)
   const content = (
     <>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[13px] font-medium text-arc-ink">{name}</span>
+        <span className="flex items-center gap-1.5 text-[13px] font-medium text-arc-ink">
+          <span className="truncate">{name}</span>
+          {dead ? <DeadMark /> : null}
+        </span>
         <span className="block truncate text-[11px] text-arc-subtle">{domainOf(url) || url}</span>
+        {dead ? <span className="block text-[11px] text-[#c62f45]">Link không mở được</span> : null}
       </span>
       {href ? <ExternalLink size={14} className="shrink-0 text-arc-subtle" aria-hidden="true" /> : null}
     </>
@@ -105,6 +114,18 @@ export default function HoverCard({ item, rect, pinned, onHoverIn, onHoverOut, o
   const sheet = typeof window !== 'undefined' && window.innerWidth < 640
   const { member, project } = item
   const owners = [member, ...(item.coOwners ?? [])]
+  const checkedAt = (project ?? member.projects.find((p) => p.linkCheckedAt))?.linkCheckedAt
+  const pointDates = [...new Set(owners.filter((m) => m.points !== undefined && m.pointsUpdatedAt).map((m) => showDate(m.pointsUpdatedAt!)))]
+  const sources = [
+    pointDates.length > 0 ? `Point Arc House ngày ${pointDates.join(', ')}` : null,
+    checkedAt ? `Link kiểm tra ${showDate(checkedAt)}` : null,
+  ].filter(Boolean)
+
+  const copyLink = () =>
+    navigator.clipboard.writeText(deepLink(item)).then(
+      () => toast.success('Đã chép link.'),
+      () => toast.error('Không chép được link.'),
+    )
 
   useLayoutEffect(() => {
     if (sheet) return
@@ -156,8 +177,9 @@ export default function HoverCard({ item, rect, pinned, onHoverIn, onHoverOut, o
               <p className="truncate text-xs text-arc-subtle">Dự án của {ownerNames(item)}</p>
             </div>
           </div>
+          {project.about ? <p className="mt-3 text-pretty text-[13px] leading-snug text-arc-ink/85">{project.about}</p> : null}
           <div className="mt-3 grid gap-1.5">
-            <LinkRow name="Mở website" url={project.url} />
+            <LinkRow name="Mở website" project={project} />
           </div>
           {owners.map((m, i) => (
             <div key={m.id} className={`flex items-start gap-2.5 ${i === 0 ? 'mt-3 border-t border-[#d5e6ff] pt-3' : 'mt-2'}`}>
@@ -188,7 +210,7 @@ export default function HoverCard({ item, rect, pinned, onHoverIn, onHoverOut, o
           {member.projects.length > 0 ? (
             <div className="mt-3 grid gap-1.5">
               {member.projects.map((p) => (
-                <LinkRow key={p.id} name={p.name} url={p.url} />
+                <LinkRow key={p.id} name={p.name} project={p} />
               ))}
             </div>
           ) : null}
@@ -205,7 +227,7 @@ export default function HoverCard({ item, rect, pinned, onHoverIn, onHoverOut, o
         </div>
       ) : null}
 
-      <div className="mt-3 flex flex-wrap gap-x-4">
+      <div className="mt-3 flex flex-wrap gap-x-3">
         {member.arcHouse && safeHref(member.arcHouse) ? (
           <a
             href={safeHref(member.arcHouse)}
@@ -228,12 +250,22 @@ export default function HoverCard({ item, rect, pinned, onHoverIn, onHoverOut, o
         ) : null}
         <button
           type="button"
+          onClick={() => void copyLink()}
+          aria-label="Chép link"
+          title="Chép link"
+          className="ml-auto inline-flex min-h-[44px] min-w-[32px] items-center justify-center rounded-lg text-arc-subtle"
+        >
+          <Link2 size={14} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
           onClick={() => onEdit(member)}
-          className="ml-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-arc-subtle"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-arc-subtle"
         >
           <Pencil size={12} aria-hidden="true" /> Sửa
         </button>
       </div>
+      {sources.length > 0 ? <p className="text-[11px] leading-snug text-arc-subtle">{sources.join(' · ')}</p> : null}
     </div>
   )
 }

@@ -58,6 +58,7 @@ export default function Pending() {
       headers: auth(password),
     }).catch(() => null)
     if (res?.ok) setItems((list) => list?.filter((s) => s.id !== id) ?? null)
+    else if (res?.status === 409) setError('Dự án này của builder này đã có trên bảng. Bấm Xoá.')
     else setError(approve ? 'Không duyệt được.' : 'Không xoá được.')
   }
 
