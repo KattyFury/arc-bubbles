@@ -48,7 +48,7 @@ State 2026-12-29: everything below is live, committed and pushed (live: 98 build
 - No star = no Architect badge in the 12-02 data. Not in that data at all, so stars unknown: KoNami B, HongHoa Thai, Nam Djo Giang, Tran Thanh Son, Hong Son, Trí Quang, Nhã Trân, Nguyễn Thái Duy.
 
 ## Next steps
-1. Hiếu will send more: remaining points, categories, the Ví Chung link, Arc House links of Nhã Trân, Nguyễn Thái Duy (then also stars; neither is in the local data), X of ngoc linh. Torin 559 lost X in an approved edit that left it empty: ask before putting it back.
+1. Hiếu will send more: remaining points, categories, the Ví Chung link, Arc House links of Nhã Trân, Nguyễn Thái Duy (then also stars; neither is in the local data), X of ngoc linh. Torin 559 has no X on purpose: the account is suspended (Hiếu, 2026-12-29), do not put it back.
 2. Not verified yet: the hourly cron itself (D1 `links.checked_at` must move at :17; only the by-hand run was seen), "Báo link mới" sent and approved on the live site (tested locally), a Codex review of the 2026-12-29 code (needs `codex login`).
 3. Phone layout with names (2026-12-29) not yet seen on Hiếu's iPhone (checked headless at 393 px).
 4. 31 projects still show initials (no icon, down, bot-blocked or emoji icon): set `logo` by hand if Hiếu sends them.
