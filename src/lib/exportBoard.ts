@@ -1,11 +1,12 @@
 // Draws the board as it is arranged on screen (the whole scroll height) into a PNG and downloads it.
-import type { BoardItem } from '@/data/types'
-import { circleSize, LABEL_H, rimSize, starMetrics } from '@/components/bubbleMetrics'
+import { ownerNames, type BoardItem } from '@/data/types'
+import { circleSize, LABEL_H, ownerFont, PROJECT_LABEL_H, rimSize, starMetrics } from '@/components/bubbleMetrics'
 import { domainOf, initialsOf, tileColor } from './favicon'
 
 const SCALE = 2
 const HEADER = 80
 const INK = '#16335f'
+const SUBTLE = '#54709a'
 
 function loadImage(src: string): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
@@ -71,7 +72,7 @@ function drawBubble(
   cell: number,
   compact: boolean,
 ) {
-  const d = circleSize(cell, compact)
+  const d = circleSize(cell, compact, item.project ? PROJECT_LABEL_H : LABEL_H)
   const r = d / 2
   const cx = left + cell / 2
   const cy = top + (compact ? cell / 2 : r)
@@ -118,6 +119,10 @@ function drawBubble(
   ctx.fillStyle = INK
   ctx.font = `700 ${cell < 84 ? 10 : cell < 140 ? 12 : 15}px Nunito, sans-serif`
   ctx.fillText(fit(ctx, name, cell - 8), cx, top + d + 6 + (LABEL_H - 6) / 2)
+  if (!item.project) return
+  ctx.fillStyle = SUBTLE
+  ctx.font = `600 ${ownerFont(cell)}px Nunito, sans-serif`
+  ctx.fillText(fit(ctx, ownerNames(item), cell - 8), cx, top + d + PROJECT_LABEL_H - 7)
 }
 
 export async function exportBoard(items: BoardItem[], title: string, subtitle: string): Promise<void> {

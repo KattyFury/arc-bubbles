@@ -23,26 +23,39 @@ interface Person {
   projects: Project[]
 }
 
+const PASSWORD_KEY = 'avnb-admin'
 const button = 'min-h-[40px] rounded-xl border-2 border-[#c4dcff] bg-white px-4 text-sm font-medium'
+
+const auth = (password: string) => ({ authorization: `Bearer ${encodeURIComponent(password)}` })
 
 /** Visitor additions waiting for approval in /admin. */
 export default function Pending() {
   const [items, setItems] = useState<Submission[] | null>(null)
   const [error, setError] = useState('')
+  const [password, setPassword] = useState(() => localStorage.getItem(PASSWORD_KEY) ?? '')
+  const [locked, setLocked] = useState(false)
 
-  const load = useCallback(async () => {
-    const res = await fetch('/api/admin/submissions').catch(() => null)
-    if (res?.ok) setItems(((await res.json()) as { submissions: Submission[] }).submissions)
-    else setError('Không tải được danh sách chờ duyệt.')
+  const load = useCallback(async (pass: string) => {
+    setError('')
+    const res = await fetch('/api/admin/submissions', { headers: auth(pass) }).catch(() => null)
+    if (res?.ok) {
+      setItems(((await res.json()) as { submissions: Submission[] }).submissions)
+      setLocked(false)
+      localStorage.setItem(PASSWORD_KEY, pass)
+    } else if (res?.status === 401) {
+      setLocked(true)
+      if (pass) setError('Sai mật khẩu.')
+    } else setError('Không tải được danh sách chờ duyệt.')
   }, [])
 
   useEffect(() => {
-    void load()
+    void load(localStorage.getItem(PASSWORD_KEY) ?? '')
   }, [load])
 
   const act = async (id: number, approve: boolean) => {
     const res = await fetch(`/api/admin/submissions/${id}${approve ? '/approve' : ''}`, {
       method: approve ? 'POST' : 'DELETE',
+      headers: auth(password),
     }).catch(() => null)
     if (res?.ok) setItems((list) => list?.filter((s) => s.id !== id) ?? null)
     else setError(approve ? 'Không duyệt được.' : 'Không xoá được.')
@@ -57,6 +70,28 @@ export default function Pending() {
         <p role="alert" className="mb-3 text-sm text-[#c62f45]">
           {error}
         </p>
+      ) : null}
+      {locked ? (
+        <form
+          className="flex gap-2"
+          onSubmit={(e) => {
+            e.preventDefault()
+            void load(password)
+          }}
+        >
+          <input
+            type="password"
+            autoComplete="current-password"
+            aria-label="Mật khẩu"
+            placeholder="Mật khẩu"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="soft h-11 min-w-0 max-w-72 flex-1 rounded-full border-2 border-white bg-white/80 px-4 text-sm text-arc-ink placeholder:text-arc-subtle focus:border-[#1e6df7] focus:outline-none"
+          />
+          <button type="submit" className={button}>
+            Vào
+          </button>
+        </form>
       ) : null}
       {items?.length === 0 ? <p className="text-sm text-arc-subtle">Không có gì chờ duyệt.</p> : null}
       <ul className="grid gap-2.5">

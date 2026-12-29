@@ -29,15 +29,15 @@ State 2026-12-09: everything below is live, committed and pushed (live: 68 build
 - Rate limit: 10 submissions per IP per hour.
 - Camera button: PNG export (`src/lib/exportBoard.ts`; icons via `/api/icon`).
 
-## Admin (/admin, no password)
+## Admin (/admin, password)
 - Chờ duyệt (`Pending.tsx`): Duyệt / Xoá for new people, new projects, profile edits. Same API works with curl: `POST /api/admin/submissions/<id>/approve`, `DELETE /api/admin/submissions/<id>`. Watch for the same person sent twice (12-09: Kha, kept the fuller one).
-- No password (Hiếu, 2026-12-08): anyone with the link can approve or delete. Recommended putting it back; no answer yet. `ADMIN_KEY` secret (`AVNB_ADMIN_KEY` in keys.env) is now only the IP-hash salt.
+- Password (Hiếu, 2026-12-29): Worker secret `ADMIN_PASSWORD`, `AVNB_ADMIN_PASSWORD` in keys.env. Every `/api/admin/*` call needs `Authorization: Bearer <password>`, else 401. `ADMIN_KEY` (`AVNB_ADMIN_KEY`) is only the IP-hash salt.
 
 ## Project audit (2026-12-08)
 All 82 links checked (fetch, JS bundle scan for wallet/chain code, Chrome for unclear pages, dead links re-checked from the VPS). 20 problems reported: 15 dead, 2 personal link pages, 3 not the person's (ave.ai, spheroiduniverse.io, arcbuilder.vercel.app). Hiếu handled all 20 (0 reports left). arc.cleanprivacy.org fails because the domain points at Railway without being added as a custom domain there (owner's fix).
 
 ## Next steps
-1. Decide on the /admin password.
+1. Fill missing data and project descriptions/categories when Hiếu sends the collected list.
 2. Hand checks never done: camera download; final 12-09 phone layout not yet seen on Hiếu's iPhone (checked headless at 390 px).
 3. 31 projects still show initials (no icon, down, bot-blocked or emoji icon): set `logo` by hand if Hiếu sends them.
 4. Re-arrange the bubbles (planned 12-05): ask what decides order and size.

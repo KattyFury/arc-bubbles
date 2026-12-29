@@ -161,8 +161,10 @@ export default function App() {
             <h1 className="display text-xl font-extrabold leading-tight lg:text-2xl">
               Builder <span className="text-arc-accent">{COMMUNITY}</span>
             </h1>
-            <p className="text-xs font-semibold leading-tight text-arc-subtle tabular-nums">
-              {builders.length} builder · {projectCount} dự án
+            <p aria-live="polite" className="text-xs font-semibold leading-tight text-arc-subtle tabular-nums">
+              {query.trim() || tag !== null
+                ? `${visible.length} kết quả`
+                : `${builders.length} builder · ${projectCount} dự án`}
             </p>
           </div>
         }
@@ -175,6 +177,7 @@ export default function App() {
 
       <main className="relative mt-2 flex min-h-0 flex-1 flex-col">
         <BubbleBoard
+          mode={mode}
           items={visible}
           total={all.length}
           paused={shown !== null}
@@ -222,6 +225,11 @@ export default function App() {
         />
         <div className="flex min-w-0 items-center gap-3">
           <p className="hidden min-w-0 truncate text-[11px] text-arc-subtle sm:block">
+            {mode === 'people' ? (
+              <>
+                <span className="text-[#ffc531]">★</span> Cấp Architect trên Arc House, tối đa 3 sao.{' '}
+              </>
+            ) : null}
             {IS_SAMPLE ? 'Đang hiện dữ liệu mẫu. ' : ''}Bấm bong bóng + để thêm người hoặc dự án.
           </p>
           <button

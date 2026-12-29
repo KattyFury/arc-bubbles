@@ -5,12 +5,14 @@ import { circleSize, LABEL_H, rimSize } from './bubbleMetrics'
 interface Props {
   cell: number
   compact?: boolean
+  /** Label height of the bubbles around it, so the circles match. */
+  labelH?: number
   onClick: () => void
 }
 
 /** An empty bubble with a plus icon. It sits in a board corner and opens the Add dialog. */
-export default function AddBubble({ cell, compact = false, onClick }: Props) {
-  const d = circleSize(cell, compact)
+export default function AddBubble({ cell, compact = false, labelH = LABEL_H, onClick }: Props) {
+  const d = circleSize(cell, compact, labelH)
   return (
     <button
       type="button"
@@ -31,7 +33,7 @@ export default function AddBubble({ cell, compact = false, onClick }: Props) {
         {compact ? null : (
           <span
             className="mt-1.5 block text-center font-bold leading-tight text-arc-ink"
-            style={{ fontSize: cell < 84 ? 10 : cell < 140 ? 12 : 15, height: LABEL_H - 6 }}
+            style={{ fontSize: cell < 84 ? 10 : cell < 140 ? 12 : 15, height: labelH - 6 }}
           >
             Thêm
           </span>

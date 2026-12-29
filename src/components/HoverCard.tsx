@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { ExternalLink, Pencil, X } from 'lucide-react'
-import type { BoardItem, Member } from '@/data/types'
+import { ownerNames, type BoardItem, type Member } from '@/data/types'
 import { domainOf, faviconUrl, initialsOf, safeHref, tileColor } from '@/lib/favicon'
 
 interface Props {
@@ -16,6 +16,25 @@ interface Props {
 const CARD_W = 300
 const GAP = 4
 const EDGE = 12
+
+/** Arc House numbers: Architect tier as stars, then points. */
+function ArcHouseStats({ member }: { member: Member }) {
+  if (member.tier < 1 && member.points === undefined) return null
+  return (
+    <p className="truncate text-xs text-arc-subtle tabular-nums">
+      {member.tier > 0 ? (
+        <>
+          Architect{' '}
+          <span role="img" aria-label={`${member.tier} sao`} className="text-[#ffc531]">
+            {'★'.repeat(member.tier)}
+          </span>
+        </>
+      ) : null}
+      {member.tier > 0 && member.points !== undefined ? ' · ' : null}
+      {member.points !== undefined ? `${member.points.toLocaleString('vi-VN')} point` : null}
+    </p>
+  )
+}
 
 function SmallAvatar({ member }: { member: Member }) {
   const [broken, setBroken] = useState(false)
@@ -134,7 +153,7 @@ export default function HoverCard({ item, rect, pinned, onHoverIn, onHoverOut, o
             <ProjectIcon url={project.url} logo={project.logo} name={project.name} />
             <div className="min-w-0">
               <p className="display truncate text-base font-semibold text-balance">{project.name}</p>
-              <p className="truncate text-xs text-arc-subtle">Dự án của {owners.map((m) => m.name).join(' và ')}</p>
+              <p className="truncate text-xs text-arc-subtle">Dự án của {ownerNames(item)}</p>
             </div>
           </div>
           <div className="mt-3 grid gap-1.5">
@@ -145,6 +164,7 @@ export default function HoverCard({ item, rect, pinned, onHoverIn, onHoverOut, o
               <SmallAvatar member={m} />
               <div className="min-w-0">
                 <p className="truncate text-[13px] font-medium">{m.name}</p>
+                <ArcHouseStats member={m} />
                 {m.bio ? <p className="text-pretty text-xs leading-snug text-arc-subtle">{m.bio}</p> : null}
               </div>
             </div>
@@ -161,6 +181,7 @@ export default function HoverCard({ item, rect, pinned, onHoverIn, onHoverOut, o
                   ? 'Chưa có dự án'
                   : `${member.projects.length} dự án`}
               </p>
+              <ArcHouseStats member={member} />
             </div>
           </div>
           {member.bio ? <p className="mt-3 text-pretty text-[13px] leading-snug text-arc-ink/85">{member.bio}</p> : null}

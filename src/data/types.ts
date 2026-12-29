@@ -128,6 +128,10 @@ export function buildItems(builders: Member[], mode: ViewMode): BoardItem[] {
   return [...byUrl.values()]
 }
 
+/** Every builder of a project, for display. */
+export const ownerNames = (item: BoardItem): string =>
+  [item.member, ...(item.coOwners ?? [])].map((m) => m.name).join(' và ')
+
 export function matchesQuery(item: BoardItem, query: string): boolean {
   const q = query.trim().toLowerCase()
   if (!q) return true

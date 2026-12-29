@@ -1,16 +1,18 @@
 import { useState } from 'react'
 import type { Project } from '@/data/types'
 import { faviconUrl, initialsOf, tileColor } from '@/lib/favicon'
-import { circleSize, LABEL_H, rimSize } from './bubbleMetrics'
+import { circleSize, ownerFont, PROJECT_LABEL_H, rimSize } from './bubbleMetrics'
 
 interface Props {
   project: Project
+  /** Builder names, shown under the project name. */
+  owner: string
   cell: number
   compact?: boolean
 }
 
-export default function ProjectBubble({ project, cell, compact = false }: Props) {
-  const d = circleSize(cell, compact)
+export default function ProjectBubble({ project, owner, cell, compact = false }: Props) {
+  const d = circleSize(cell, compact, PROJECT_LABEL_H)
   const sources = [project.logo, faviconUrl(project.url)].filter((s): s is string => Boolean(s))
   const [index, setIndex] = useState(0)
   const src = sources[index]
@@ -45,11 +47,13 @@ export default function ProjectBubble({ project, cell, compact = false }: Props)
         </div>
       </div>
       {compact ? null : (
-        <span
-          className="mt-1.5 block max-w-full truncate px-1 text-center font-bold leading-tight text-arc-ink"
-          style={{ fontSize: cell < 84 ? 10 : cell < 140 ? 12 : 15, height: LABEL_H - 6 }}
-        >
-          {project.name}
+        <span className="mt-1.5 block w-full px-1 text-center leading-tight" style={{ height: PROJECT_LABEL_H - 6 }}>
+          <span className="block truncate font-bold text-arc-ink" style={{ fontSize: cell < 84 ? 10 : cell < 140 ? 12 : 15 }}>
+            {project.name}
+          </span>
+          <span className="block truncate font-semibold text-arc-subtle" style={{ fontSize: ownerFont(cell) }}>
+            {owner}
+          </span>
         </span>
       )}
     </div>

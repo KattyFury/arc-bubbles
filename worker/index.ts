@@ -10,7 +10,10 @@ interface Statement {
 
 interface Env {
   DB: { prepare(sql: string): Statement }
+  /** Salt for the visitor IP hash, not the admin password. */
   ADMIN_KEY: string
+  /** Password of /admin. Not set: every admin call is refused. */
+  ADMIN_PASSWORD?: string
 }
 
 const MAX_PER_HOUR = 10
@@ -241,6 +244,9 @@ export default {
     if (pathname === '/api/additions' && request.method === 'GET') return additions(env)
 
     if (pathname.startsWith('/api/admin/')) {
+      if (!env.ADMIN_PASSWORD || request.headers.get('authorization') !== `Bearer ${encodeURIComponent(env.ADMIN_PASSWORD)}`) {
+        return json({ error: 'unauthorized' }, 401)
+      }
       if (pathname === '/api/admin/submissions' && request.method === 'GET') {
         const { results } = await env.DB.prepare(
           "SELECT id, kind, member_id, data, status, created_at FROM submissions WHERE status = 'pending' ORDER BY id DESC LIMIT 500",
