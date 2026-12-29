@@ -6,7 +6,7 @@ import Toolbar from '@/components/Toolbar'
 import AddDialog from '@/components/AddDialog'
 import EditDialog from '@/components/EditDialog'
 import LinkDialog from '@/components/LinkDialog'
-import { ArrowDownWideNarrow, Camera, FileText, Plus } from 'lucide-react'
+import { Camera, FileText, Plus } from 'lucide-react'
 import { toast } from 'sonner'
 import { exportBoard } from '@/lib/exportBoard'
 import { exportDocx } from '@/lib/exportDocx'
@@ -15,13 +15,11 @@ import { useRoster } from '@/data/useRoster'
 import {
   COMMUNITY,
   IS_SAMPLE,
-  ORDERS,
   buildItems,
   matchesQuery,
-  orderItems,
+  deadLast,
   type BoardItem,
   type Member,
-  type Order,
   type Project,
   type ViewMode,
 } from '@/data/types'
@@ -39,7 +37,6 @@ interface Active {
 export default function App() {
   const [wanted, setWanted] = useState(keyFromAddress)
   const [mode, setMode] = useState<ViewMode>(wanted?.startsWith('p:') ? 'projects' : 'people')
-  const [order, setOrder] = useState<Order>('high')
   const [query, setQuery] = useState('')
   const [tag, setTag] = useState<string | null>(null)
   const [active, setActive] = useState<Active | null>(null)
@@ -57,11 +54,10 @@ export default function App() {
   const all = useMemo(() => buildItems(builders, mode), [builders, mode])
   const visible = useMemo(
     () =>
-      orderItems(
+      deadLast(
         all.filter((item) => matchesQuery(item, query) && (tag === null || item.member.tags.includes(tag))),
-        order,
       ),
-    [all, query, tag, order],
+    [all, query, tag],
   )
 
   const shown = active && visible.some((v) => v.key === active.item.key) ? active : null
@@ -271,29 +267,6 @@ export default function App() {
             ) : null}
             {IS_SAMPLE ? 'Đang hiện dữ liệu mẫu.' : ''}
           </p>
-          <label
-            title="Sắp xếp theo point"
-            className={`soft relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 text-arc-ink focus-within:border-[#1e6df7] ${
-              order === 'high' ? 'border-white bg-white/80' : 'border-arc-accent bg-arc-surface'
-            }`}
-          >
-            <ArrowDownWideNarrow size={18} aria-hidden="true" />
-            <select
-              aria-label="Sắp xếp theo point"
-              value={order}
-              onChange={(e) => {
-                close()
-                setOrder(e.target.value as Order)
-              }}
-              className="absolute inset-0 cursor-pointer opacity-0"
-            >
-              {ORDERS.map((o) => (
-                <option key={o.id} value={o.id}>
-                  {o.label}
-                </option>
-              ))}
-            </select>
-          </label>
           <button
             type="button"
             onClick={() => void exportPicture()}
@@ -308,7 +281,7 @@ export default function App() {
             type="button"
             onClick={() =>
               exportDocx(
-                orderItems(buildItems(builders, 'people'), 'high').map((item) => item.member),
+                deadLast(buildItems(builders, 'people')).map((item) => item.member),
                 `Builder ${COMMUNITY}`,
                 `${builders.length} builder · ${projectCount} dự án · ${new Date().toLocaleDateString('vi-VN')}`,
               )

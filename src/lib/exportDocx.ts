@@ -1,5 +1,5 @@
 // Builds the builder list as a Word file (.docx, also opens in Google Docs) and downloads it.
-import { showPoints, type Member } from '@/data/types'
+import { type Member } from '@/data/types'
 import { safeHref } from './favicon'
 
 const esc = (s: string) =>
@@ -66,7 +66,7 @@ const MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml'
 
 const run = (text: string, props = '') => `<w:r><w:rPr>${props}</w:rPr><w:t xml:space="preserve">${esc(text)}</w:t></w:r>`
 
-/** One numbered line per builder: name / Arc House / X / each dapp / points. A missing field is a dash. */
+/** One numbered line per builder: name / Arc House / X / each dapp. A missing field is a dash. */
 export function buildersDocx(builders: Member[], title: string, subtitle: string): Blob {
   const links: string[] = []
   const link = (text: string, url?: string) => {
@@ -81,7 +81,6 @@ export function buildersDocx(builders: Member[], title: string, subtitle: string
       link('Arc House', m.arcHouse),
       link(`@${m.x?.split('/').pop() ?? ''}`, m.x),
       ...m.projects.map((p) => link(p.linkStatus === 'dead' ? `${p.name} (!)` : p.name, p.url)),
-      run(m.points === undefined ? '–' : showPoints(m.points)),
     ]
     return `<w:p><w:pPr><w:keepLines/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr><w:spacing w:after="100"/></w:pPr>${fields.join(run(' / ', '<w:color w:val="9AA8BD"/>'))}</w:p>`
   })

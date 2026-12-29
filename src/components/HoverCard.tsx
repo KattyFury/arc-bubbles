@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { ExternalLink, Link2, Pencil, X } from 'lucide-react'
 import { toast } from 'sonner'
-import { ownerNames, showDate, showPoints, type BoardItem, type Member, type Project } from '@/data/types'
+import { ownerNames, showDate, type BoardItem, type Member, type Project } from '@/data/types'
 import { deepLink } from '@/lib/deepLink'
 import DeadMark from './DeadMark'
 import { domainOf, faviconUrl, initialsOf, safeHref, tileColor } from '@/lib/favicon'
@@ -22,21 +22,15 @@ const CARD_W = 300
 const GAP = 4
 const EDGE = 12
 
-/** Arc House numbers: Architect tier as stars, then points. */
+/** Arc House numbers: Architect tier as stars. */
 function ArcHouseStats({ member }: { member: Member }) {
-  if (member.tier < 1 && member.points === undefined) return null
+  if (member.tier < 1) return null
   return (
     <p className="truncate text-xs text-arc-subtle tabular-nums">
-      {member.tier > 0 ? (
-        <>
-          Architect{' '}
-          <span role="img" aria-label={`${member.tier} sao`} className="text-[#ffc531]">
-            {'★'.repeat(member.tier)}
-          </span>
-        </>
-      ) : null}
-      {member.tier > 0 && member.points !== undefined ? ' · ' : null}
-      {member.points !== undefined ? showPoints(member.points) : null}
+      Architect{' '}
+      <span role="img" aria-label={`${member.tier} sao`} className="text-[#ffc531]">
+        {'★'.repeat(member.tier)}
+      </span>
     </p>
   )
 }
@@ -130,11 +124,7 @@ export default function HoverCard({ item, rect, pinned, onHoverIn, onHoverOut, o
   const { member, project } = item
   const owners = [member, ...(item.coOwners ?? [])]
   const checkedAt = (project ?? member.projects.find((p) => p.linkCheckedAt))?.linkCheckedAt
-  const pointDates = [...new Set(owners.filter((m) => m.points !== undefined && m.pointsUpdatedAt).map((m) => showDate(m.pointsUpdatedAt!)))]
-  const sources = [
-    pointDates.length > 0 ? `Point Arc House ngày ${pointDates.join(', ')}` : null,
-    checkedAt ? `Link kiểm tra ${showDate(checkedAt)}` : null,
-  ].filter(Boolean)
+  const sources = checkedAt ? [`Link kiểm tra ${showDate(checkedAt)}`] : []
 
   const copyLink = () =>
     navigator.clipboard.writeText(deepLink(item)).then(

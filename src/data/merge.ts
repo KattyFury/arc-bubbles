@@ -7,6 +7,8 @@ export interface Additions {
   people: RawMember[]
   /** Latest link checks; newer than links.json. */
   links?: Record<string, LiveLink>
+  /** Member ids, best first; anyone not in it comes after. */
+  order?: string[]
   /** Applied in order: add a project, remove or update one (matched by URL), or replace the profile. */
   changes: {
     memberId: string
@@ -40,6 +42,11 @@ export function merge(base: RawFile, add: Additions): RawFile {
       if (c.data.x !== m.x) m.avatar = undefined
       Object.assign(m, { name: c.data.name, x: c.data.x, arcHouse: c.data.arcHouse, projects: c.data.projects ?? [] })
     }
+  }
+  if (add.order) {
+    const place = new Map(add.order.map((id, i) => [id, i]))
+    const at = (m: RawMember) => place.get(m.id ?? '') ?? Infinity
+    members.sort((a, b) => (at(a) === at(b) ? 0 : at(a) - at(b)))
   }
   return { ...base, members, links: add.links }
 }

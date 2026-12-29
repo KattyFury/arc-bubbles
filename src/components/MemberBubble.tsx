@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Star } from 'lucide-react'
-import { showPoints, type Member } from '@/data/types'
+import { type Member } from '@/data/types'
 import { initialsOf, tileColor } from '@/lib/favicon'
-import { circleSize, LABEL_H, nameFont, ownerFont, rimSize, starMetrics } from './bubbleMetrics'
+import { circleSize, LABEL_H, nameFont, rimSize, starMetrics } from './bubbleMetrics'
 
 interface Props {
   member: Member
@@ -80,9 +80,6 @@ export default function MemberBubble({ member, cell, compact = false, dead = fal
         <span className="mt-1.5 block w-full px-1 text-center leading-tight" style={{ height: LABEL_H - 6 }}>
           <span className="block truncate font-bold text-arc-ink" style={{ fontSize: nameFont(cell) }}>
             {member.name}
-          </span>
-          <span className="block truncate font-semibold tabular-nums text-arc-subtle" style={{ fontSize: ownerFont(cell) }}>
-            {member.points === undefined ? null : showPoints(member.points)}
           </span>
         </span>
       )}

@@ -1,5 +1,5 @@
 // Draws the board as it is arranged on screen (the whole scroll height) into a PNG and downloads it.
-import { isDead, ownerNames, showPoints, type BoardItem } from '@/data/types'
+import { isDead, ownerNames, type BoardItem } from '@/data/types'
 import { circleSize, LABEL_H, nameFont, ownerFont, rimSize, starMetrics } from '@/components/bubbleMetrics'
 import { domainOf, initialsOf, tileColor } from './favicon'
 
@@ -149,7 +149,7 @@ function drawBubble(
   const y = top + d + 16
   ctx.fillText(line, cx - mark / 2, y)
   if (marked) deadMark(ctx, cx + half + 2, y, size1)
-  const second = item.project ? ownerNames(item) : item.member.points === undefined ? '' : showPoints(item.member.points)
+  const second = item.project ? ownerNames(item) : ''
   ctx.fillStyle = SUBTLE
   ctx.font = `600 ${ownerFont(cell)}px Nunito, sans-serif`
   ctx.fillText(fit(ctx, second, cell - 8), cx, top + d + LABEL_H - 7)

@@ -1,728 +1,23 @@
 {
-  "_readme": "Edit this file to add people. Each member needs an id and a name. Optional: avatar (image URL; defaults to their X profile picture when x is set), bio, tags, tier (Architect badge, 1 to 3 stars), points + pointsUpdatedAt (Arc House points and the day they were read), hidden (true: kept in the file, not shown), arcHouse (profile URL), x (profile URL), projects [{ name, url, logo? }].",
+  "_readme": "Edit this file to add people. Each member needs an id and a name. Optional: avatar (image URL; defaults to their X profile picture when x is set), bio, tags, tier (Architect badge, 1 to 3 stars), hidden (true: kept in the file, not shown), arcHouse (profile URL), x (profile URL), projects [{ name, url, logo? }].",
   "community": "Arc VN",
   "isSample": false,
   "members": [
     {
-      "id": "hey-fab-n3wwbr1hvy",
-      "name": "Hey Fab",
+      "id": "lecter-vu-cpgz850i7k",
+      "name": "Lecter Vu",
       "bio": "",
       "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/hey-fab-n3wwbr1hvy",
-      "x": "https://x.com/cd_sh73839",
+      "arcHouse": "https://community.arc.io/home/users/lecter-vu-cpgz850i7k",
+      "x": "https://x.com/Lecter_XFinance",
       "projects": [
         {
-          "name": "Arc Broadcast",
-          "url": "https://arc-broadcast.vercel.app/"
+          "name": "Vitael",
+          "url": "https://www.vitael.xyz/"
         }
       ],
-      "tier": 1,
-      "avatar": "/avatars/cd_sh73839.jpg",
-      "points": 2476,
-      "hidden": true,
-      "pointsUpdatedAt": "2026-12-02"
-    },
-    {
-      "id": "christopher-ekom-btcmoney-4uuihvilre",
-      "name": "Christopher Ekom (BTCmoney)",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/christopher-ekom-btcmoney-4uuihvilre",
-      "x": "https://x.com/btcmonie",
-      "projects": [
-        {
-          "name": "UnitFlow",
-          "url": "https://www.unitflow.finance/"
-        }
-      ],
-      "tier": 2,
-      "avatar": "/avatars/btcmonie.jpg",
-      "points": 8536,
-      "hidden": true,
-      "pointsUpdatedAt": "2026-12-02"
-    },
-    {
-      "id": "khoa-cao-rmut8xa4ql",
-      "name": "Khoa Cao",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/khoa-cao-rmut8xa4ql",
-      "x": "https://x.com/under30bnb",
-      "projects": [
-        {
-          "name": "Arc Pay",
-          "url": "https://arc1pay.vercel.app/"
-        }
-      ],
-      "avatar": "/avatars/under30bnb.jpg",
-      "points": 613,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "the-duy-fz8gdbez1w",
-      "name": "The Duy",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/the-duy-fz8gdbez1w",
-      "x": "https://x.com/Vesper988",
-      "projects": [
-        {
-          "name": "Arc Escrow",
-          "url": "https://arcescrow.netlify.app/"
-        }
-      ],
-      "avatar": "/avatars/vesper988.jpg",
-      "points": 3487,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "tuyen-truong-eka9fp24xa",
-      "name": "Tuyen Truong",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/tuyen-truong-eka9fp24xa",
-      "x": "https://x.com/tuyentruong2021",
-      "projects": [
-        {
-          "name": "Stabio Flow",
-          "url": "https://www.stabioflow.xyz/"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/tuyentruong2021.jpg",
-      "points": 1792,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "quoc-nguyen-viet-om9wdna8jo",
-      "name": "Quoc Nguyen Viet",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/quoc-nguyen-viet-om9wdna8jo",
-      "x": "https://x.com/ekudo042",
-      "projects": [
-        {
-          "name": "Gnomi",
-          "url": "https://gnomi.fun/"
-        }
-      ],
-      "avatar": "/avatars/ekudo042.jpg",
-      "points": 592,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "augustin-xdev-rlmtcdg41v",
-      "name": "Augustin xDev",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/augustin-xdev-rlmtcdg41v",
-      "x": "https://x.com/AugustinXdev",
-      "projects": [
-        {
-          "name": "GigsEscrow",
-          "url": "https://gigsescrow.com"
-        }
-      ],
-      "avatar": "/avatars/augustinxdev.jpg",
-      "points": 116,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "duy-quang-kf2qfewfok",
-      "name": "Duy Quang",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/duy-quang-kf2qfewfok",
-      "x": "https://x.com/Tunisback2025",
-      "projects": [
-        {
-          "name": "Arc Hub",
-          "url": "https://archub-swart.vercel.app/"
-        }
-      ],
-      "avatar": "/avatars/tunisback2025.jpg",
-      "points": 453,
-      "pointsUpdatedAt": "2026-12-02"
-    },
-    {
-      "id": "son-tran-jqhtsqbb89",
-      "name": "Son Tran",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/son-tran-jqhtsqbb89",
-      "x": "https://x.com/sonpink8386",
-      "projects": [
-        {
-          "name": "Ninjaverse",
-          "url": "https://ninjaverse.xyz/"
-        }
-      ],
-      "avatar": "/avatars/sonpink8386.jpg",
-      "points": 102,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "vu-tang-goakfr6v8p",
-      "name": "Vu Tang",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/vu-tang-goakfr6v8p",
-      "x": "https://x.com/vovivothien",
-      "projects": [
-        {
-          "name": "Keryx",
-          "url": "https://keryx.cc/"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/vovivothien.jpg",
-      "points": 997,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "thanh-le-9n36brme0v",
-      "name": "thanh le",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/thanh-le-9n36brme0v",
-      "x": "https://x.com/nguyenle02920",
-      "projects": [
-        {
-          "name": "CreatorHub",
-          "url": "https://creatorhub.best/"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/nguyenle02920.jpg",
-      "points": 4871,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "tran-thuy-j75gs9xonl",
-      "name": "Tran Thuy",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/tran-thuy-j75gs9xonl",
-      "x": "https://x.com/NguyenAn1315380",
-      "projects": [
-        {
-          "name": "Arc AI Agent",
-          "url": "https://arcaiagent.xyz/"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/nguyenan1315380.jpg",
-      "points": 1282,
-      "pointsUpdatedAt": "2026-12-02"
-    },
-    {
-      "id": "torin-559-nf5ylb4krc",
-      "name": "Torin 559",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/torin-559-nf5ylb4krc",
-      "x": "https://x.com/Torin_559",
-      "projects": [
-        {
-          "name": "FIMO Pay",
-          "url": "https://fimo-pay-v0.vercel.app/"
-        }
-      ],
-      "tier": 2,
-      "avatar": "/avatars/torin_559.jpg",
-      "points": 4951,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "handles-x-iuqdjj8jvz",
-      "name": "handles x",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/handles-x-iuqdjj8jvz",
-      "x": "https://x.com/Henry_xdb",
-      "projects": [
-        {
-          "name": "CerealAI",
-          "url": "https://cerealai.netlify.app/"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/henry_xdb.jpg",
-      "points": 2177,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "kay-d-d95fg72n9b",
-      "name": "Kay D",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/kay-d-d95fg72n9b",
-      "x": "https://x.com/kayd349",
-      "projects": [
-        {
-          "name": "Pons Network",
-          "url": "https://pons.sh/"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/kayd349.jpg",
-      "points": 2164,
-      "pointsUpdatedAt": "2026-12-02"
-    },
-    {
-      "id": "toan-nhu-0jradhlrwe",
-      "name": "Toan Nhu",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/toan-nhu-0jradhlrwe",
-      "x": "https://x.com/Mermailapp",
-      "projects": [
-        {
-          "name": "Mermail",
-          "url": "https://mermail.app/"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/mermailapp.jpg",
-      "points": 3800,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "minh-ho-78oiqaltrs",
-      "name": "Minh Ho",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/minh-ho-78oiqaltrs",
-      "x": "https://x.com/minhhnob",
-      "projects": [
-        {
-          "name": "Triparc",
-          "url": "https://www.triparc.online/"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/minhhnob.jpg",
-      "points": 1455,
-      "pointsUpdatedAt": "2026-12-02"
-    },
-    {
-      "id": "still-gm-ldgp4jb4v3",
-      "name": "Still gm",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/still-gm-ldgp4jb4v3",
-      "x": "https://x.com/still_gm",
-      "projects": [
-        {
-          "name": "LuckyPot",
-          "url": "https://luckypot.cc/"
-        }
-      ],
-      "tier": 2,
-      "avatar": "/avatars/still_gm.jpg",
-      "points": 6248,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "long-le-82kz1lahrp",
-      "name": "Long le",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/long-le-82kz1lahrp",
-      "x": "https://x.com/Longlhu2Huu",
-      "projects": [
-        {
-          "name": "Hedgora",
-          "url": "https://www.hedgora.xyz/"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/longlhu2huu.jpg",
-      "points": 3941,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "daniel-pham-wp1vjf4tiy",
-      "name": "Daniel Pham",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/daniel-pham-wp1vjf4tiy",
-      "x": "https://x.com/610xDaniel",
-      "projects": [
-        {
-          "name": "Exerlayer",
-          "url": "https://exerlayer.vercel.app"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/610xdaniel.jpg",
-      "points": 1326,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "henry-6whfjde36i",
-      "name": "henry .",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/henry-6whfjde36i",
-      "x": "https://x.com/henry58290",
-      "projects": [
-        {
-          "name": "ArcVision",
-          "url": "https://www.arcvision.xyz/"
-        }
-      ],
-      "tier": 2,
-      "avatar": "/avatars/henry58290.jpg",
-      "points": 4072,
-      "hidden": true,
-      "pointsUpdatedAt": "2026-12-02"
-    },
-    {
-      "id": "le-thanh-d6zwhgsvtv",
-      "name": "Lê Thành",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/le-thanh-d6zwhgsvtv",
-      "x": "https://x.com/leethanh21652",
-      "projects": [
-        {
-          "name": "ArcMarket",
-          "url": "https://src-weld-alpha.vercel.app/"
-        }
-      ],
-      "avatar": "/avatars/leethanh21652.jpg",
-      "points": 726,
-      "pointsUpdatedAt": "2026-12-02"
-    },
-    {
-      "id": "pu-pu-6it5ugphz3",
-      "name": "Pu Pu",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/pu-pu-6it5ugphz3",
-      "x": "https://x.com/X_Pu_Pu",
-      "projects": [
-        {
-          "name": "PupuWeb3",
-          "url": "https://www.pupuweb3.com/"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/x_pu_pu.jpg",
-      "points": 1037,
-      "pointsUpdatedAt": "2026-12-02"
-    },
-    {
-      "id": "ha-manh-mj2kbh1ps5",
-      "name": "Ha Manh",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/ha-manh-mj2kbh1ps5",
-      "x": "https://x.com/havanmanh73",
-      "projects": [
-        {
-          "name": "Vietphin",
-          "url": "https://vietphin.netlify.app/"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/havanmanh73.jpg",
-      "points": 3287,
-      "pointsUpdatedAt": "2026-12-02"
-    },
-    {
-      "id": "anh-tu-y875u2ingk",
-      "name": "Anh Tu",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/anh-tu-y875u2ingk",
-      "x": "https://x.com/dezzyyy_eth",
-      "projects": [
-        {
-          "name": "StyleLock",
-          "url": "https://style-lock-dusky.vercel.app/"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/dezzyyy_eth.jpg",
-      "points": 1049,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "long-dc-dgtjlk9qdh",
-      "name": "Long DC",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/long-dc-dgtjlk9qdh",
-      "x": "https://x.com/0xLongDC",
-      "projects": [
-        {
-          "name": "Prizee",
-          "url": "https://prizee.xyz"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/0xlongdc.jpg",
-      "points": 1980,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "motaleb-hossain-l9o7xena6l",
-      "name": "Motaleb Hossain",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/motaleb-hossain-l9o7xena6l",
-      "x": "https://x.com/0xclowng",
-      "projects": [
-        {
-          "name": "ArcSender",
-          "url": "https://arcsender.xyz/"
-        }
-      ],
-      "tier": 2,
-      "avatar": "/avatars/0xclowng.jpg",
-      "points": 16372,
-      "hidden": true,
-      "pointsUpdatedAt": "2026-12-02"
-    },
-    {
-      "id": "thanh-tran-xe9o5gpoct",
-      "name": "Thanh Tran",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/thanh-tran-xe9o5gpoct",
-      "x": "https://x.com/asher2222026",
-      "projects": [
-        {
-          "name": "MemeRoast",
-          "url": "https://memeroast.xyz/"
-        }
-      ],
-      "tier": 2,
-      "avatar": "/avatars/asher2222026.jpg",
-      "points": 4467,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "nam-nguyen-z3kl2gw1da",
-      "name": "Nam Nguyen",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/nam-nguyen-z3kl2gw1da",
-      "x": "https://x.com/miamia5588",
-      "projects": [
-        {
-          "name": "LuckyDraw",
-          "url": "https://luckydraw-98.netlify.app/"
-        }
-      ],
-      "avatar": "/avatars/miamia5588.jpg",
-      "points": 3858,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "tomas-cordero-1vrvsg5fne",
-      "name": "Tomás Cordero",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/tomas-cordero-1vrvsg5fne",
-      "x": "https://x.com/criptopoeta",
-      "projects": [
-        {
-          "name": "BUFI",
-          "url": "https://bu.finance"
-        }
-      ],
-      "tier": 2,
-      "avatar": "/avatars/criptopoeta.jpg",
-      "points": 10120,
-      "hidden": true,
-      "pointsUpdatedAt": "2026-12-02"
-    },
-    {
-      "id": "duc-quan-tran-txnc55jj1h",
-      "name": "Duc Quan Tran",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/duc-quan-tran-txnc55jj1h",
-      "x": "https://x.com/LamChanThong",
-      "projects": [
-        {
-          "name": "Dark Route",
-          "url": "https://www.darkroute.top/"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/lamchanthong.jpg",
-      "points": 2125,
-      "pointsUpdatedAt": "2026-12-02"
-    },
-    {
-      "id": "mai-quoc-binh-aglh79xsrl",
-      "name": "Mai Quoc Binh",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/mai-quoc-binh-aglh79xsrl",
-      "x": "https://x.com/binhbethc",
-      "projects": [
-        {
-          "name": "MMArena",
-          "url": "https://mmarena.online/"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/binhbethc.jpg",
-      "points": 748,
-      "pointsUpdatedAt": "2026-12-02"
-    },
-    {
-      "id": "trung-duc-kgrexedbm1",
-      "name": "Trung Đức",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/trung-duc-kgrexedbm1",
-      "x": "https://x.com/0xDucky1st",
-      "projects": [
-        {
-          "name": "ResolveSignal",
-          "url": "https://resolvesignal.com/"
-        },
-        {
-          "name": "Arena ISS",
-          "url": "https://arenaiss.xyz"
-        }
-      ],
-      "tier": 2,
-      "avatar": "/avatars/0xducky1st.jpg",
-      "points": 4282,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "chuan-thien-xqtvv615b5",
-      "name": "Chuẩn Thiện",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/chuan-thien-xqtvv615b5",
-      "x": "https://x.com/thienchuanx",
-      "projects": [
-        {
-          "name": "FlowLock",
-          "url": "https://flow-lock-gamma.vercel.app"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/thienchuanx.jpg",
-      "points": 2756,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "nhat-khanh-p8v9s5mzvy",
-      "name": "Nhat Khanh",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/nhat-khanh-p8v9s5mzvy",
-      "x": "https://x.com/nhatkhanhc1k",
-      "projects": [
-        {
-          "name": "ArcNest",
-          "url": "https://arcnest-home.pages.dev/"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/nhatkhanhc1k.jpg",
-      "points": 2126,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "thai-do-f0pu74unxh",
-      "name": "Thai Do",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/thai-do-f0pu74unxh",
-      "x": "https://x.com/ClownxEth",
-      "projects": [
-        {
-          "name": "ARC News",
-          "url": "https://arc-news.vercel.app/en"
-        }
-      ],
-      "tier": 2,
-      "avatar": "/avatars/clownxeth.jpg",
-      "points": 4545,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "miley-nguyen-fse4hzp4jk",
-      "name": "Miley Nguyen",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/miley-nguyen-fse4hzp4jk",
-      "x": "https://x.com/Miley_nguyen2k",
-      "projects": [
-        {
-          "name": "LootClaim",
-          "url": "https://www.lootclaim.xyz/"
-        }
-      ],
-      "tier": 2,
-      "avatar": "/avatars/miley_nguyen2k.jpg",
-      "points": 5069,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "nguyen-minh-huy-rds3uyhvam",
-      "name": "Nguyen Minh Huy",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/nguyen-minh-huy-rds3uyhvam",
-      "x": "https://x.com/nhunghuytam",
-      "projects": [
-        {
-          "name": "FlowUSD",
-          "url": "https://flowusdapp.vercel.app/"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/nhunghuytam.jpg",
-      "points": 1970,
-      "pointsUpdatedAt": "2026-12-02"
-    },
-    {
-      "id": "huy-manh-nguyen-6e4wingd2k",
-      "name": "Huy Manh Nguyen",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/huy-manh-nguyen-6e4wingd2k",
-      "x": "https://x.com/0xKhang",
-      "projects": [
-        {
-          "name": "Statio",
-          "url": "https://arcstation.xyz"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/0xkhang.jpg",
-      "points": 2801,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "thang-villas-stp0g2v33r",
-      "name": "Thang villas",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/thang-villas-stp0g2v33r",
-      "x": "https://x.com/Thangvillas_",
-      "projects": [
-        {
-          "name": "MironPay",
-          "url": "https://mironpay.xyz/"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/thangvillas_.jpg",
-      "points": 2947,
-      "pointsUpdatedAt": "2026-12-29"
+      "tier": 3,
+      "avatar": "/avatars/arc-cpgz850i7k.jpg"
     },
     {
       "id": "panchanan-vijay-pal-90k8unrg46",
@@ -739,243 +34,57 @@
       ],
       "tier": 2,
       "avatar": "/avatars/panchu2605.jpg",
-      "points": 16913,
-      "hidden": true,
-      "pointsUpdatedAt": "2026-12-02"
+      "hidden": true
     },
     {
-      "id": "hoang-long-n510vixjz0",
-      "name": "Hoàng Long",
+      "id": "motaleb-hossain-l9o7xena6l",
+      "name": "Motaleb Hossain",
       "bio": "",
       "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/hoang-long-n510vixjz0",
-      "x": "https://x.com/0xbescient",
+      "arcHouse": "https://community.arc.io/home/users/motaleb-hossain-l9o7xena6l",
+      "x": "https://x.com/0xclowng",
       "projects": [
         {
-          "name": "TapTip",
-          "url": "https://taptip.fun"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/0xbescient.jpg",
-      "points": 3546,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "anh-luong-zr3kv2n0zm",
-      "name": "Anh Luong",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/anh-luong-zr3kv2n0zm",
-      "x": "https://x.com/Hydra12351",
-      "projects": [
-        {
-          "name": "LumenFi",
-          "url": "https://lumenfi.pages.dev/"
+          "name": "ArcSender",
+          "url": "https://arcsender.xyz/"
         }
       ],
       "tier": 2,
-      "avatar": "/avatars/hydra12351.jpg",
-      "points": 5472,
-      "pointsUpdatedAt": "2026-12-29"
+      "avatar": "/avatars/0xclowng.jpg",
+      "hidden": true
     },
     {
-      "id": "bong-pink-06tip9uyn7",
-      "name": "Bong Pink",
+      "id": "lily-hoang-r1cioogijj",
+      "name": "Lily Hoang",
       "bio": "",
       "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/bong-pink-06tip9uyn7",
-      "x": "https://x.com/gbongpink",
+      "arcHouse": "https://community.arc.io/home/users/lily-hoang-r1cioogijj",
+      "x": "https://x.com/LilyHoang210",
       "projects": [
         {
-          "name": "Sabi",
-          "url": "https://sabi-arc.vercel.app/"
+          "name": "Fundline",
+          "url": "https://fundline.xyz/"
         }
       ],
       "tier": 2,
-      "avatar": "/avatars/gbongpink.jpg",
-      "points": 3820,
-      "pointsUpdatedAt": "2026-12-29"
+      "avatar": "/avatars/lilyhoang210.jpg"
     },
     {
-      "id": "hoang-dao-fujitora-0zhwae6fqy",
-      "name": "HOANG DAO (Fujitora)",
+      "id": "tomas-cordero-1vrvsg5fne",
+      "name": "Tomás Cordero",
       "bio": "",
       "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/hoang-dao-fujitora-0zhwae6fqy",
-      "x": "https://x.com/fujitora_eth",
+      "arcHouse": "https://community.arc.io/home/users/tomas-cordero-1vrvsg5fne",
+      "x": "https://x.com/criptopoeta",
       "projects": [
         {
-          "name": "ChainMap",
-          "url": "https://arcmap-final.vercel.app/"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/fujitora_eth.jpg",
-      "points": 1540,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "liem-chau-vedrk846k1",
-      "name": "Liem Chau",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/liem-chau-vedrk846k1",
-      "x": "https://x.com/liemdak",
-      "projects": [
-        {
-          "name": "Bubble",
-          "url": "https://bubblearc.xyz"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/liemdak.jpg",
-      "points": 2820,
-      "pointsUpdatedAt": "2026-12-02"
-    },
-    {
-      "id": "le-van-tuy-r6t60lrd1h",
-      "name": "Le Van Tuy",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/le-van-tuy-r6t60lrd1h",
-      "x": "https://x.com/levantuy",
-      "projects": [
-        {
-          "name": "DeFi Recipes",
-          "url": "https://www.defirecipes.com"
+          "name": "BUFI",
+          "url": "https://bu.finance"
         }
       ],
       "tier": 2,
-      "avatar": "/avatars/levantuy.jpg",
-      "points": 5224,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "khois-vo-c8duhowkf2",
-      "name": "Khois vo",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/khois-vo-c8duhowkf2",
-      "x": "https://x.com/khois0512",
-      "projects": [
-        {
-          "name": "Vero",
-          "url": "https://verofi.vercel.app/"
-        }
-      ],
-      "tier": 2,
-      "avatar": "/avatars/khois0512.jpg",
-      "points": 4640,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "duong-sang-i096qyhpqx",
-      "name": "Duong Sang",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/duong-sang-i096qyhpqx",
-      "x": "https://x.com/mrcoc0x",
-      "projects": [
-        {
-          "name": "AuraOn",
-          "url": "https://AuraOn.xyz/"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/mrcoc0x.jpg",
-      "points": 2901,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "trong-duc-nguyen-fjxuwmwrkp",
-      "name": "Trong Duc Nguyen",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/trong-duc-nguyen-fjxuwmwrkp",
-      "x": "https://x.com/Trong_Hatachi",
-      "projects": [
-        {
-          "name": "FluxAgent",
-          "url": "https://flux-agent.xyz/"
-        }
-      ],
-      "tier": 2,
-      "avatar": "/avatars/arc-fjxuwmwrkp.jpg",
-      "points": 6771,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "trung-kts-xlvd9hs0m7",
-      "name": "Trung kts",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/trung-kts-xlvd9hs0m7",
-      "x": "https://x.com/trungkts29",
-      "projects": [
-        {
-          "name": "GigaWork",
-          "url": "https://gigawork.xyz/"
-        }
-      ],
-      "tier": 2,
-      "avatar": "/avatars/arc-xlvd9hs0m7.jpg",
-      "points": 3827,
-      "pointsUpdatedAt": "2026-12-02"
-    },
-    {
-      "id": "thu-phuong-ngo-id1xbdv6cd",
-      "name": "Thu Phương Ngô",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/thu-phuong-ngo-id1xbdv6cd",
-      "x": "https://x.com/DuckSentient",
-      "projects": [
-        {
-          "name": "Arklake",
-          "url": "https://www.arklake.site/"
-        }
-      ],
-      "tier": 2,
-      "avatar": "/avatars/arc-id1xbdv6cd.jpg",
-      "points": 7879,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "le-van-hung-khzln0qdd9",
-      "name": "Lê Văn Hùng",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/le-van-hung-khzln0qdd9",
-      "x": "https://x.com/lvhcopmeomeo",
-      "projects": [
-        {
-          "name": "StoreScope AI",
-          "url": "https://storescope-ai.vercel.app/"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/arc-khzln0qdd9.jpg",
-      "points": 1618,
-      "pointsUpdatedAt": "2026-12-02"
-    },
-    {
-      "id": "tran-bo-4zdrvrg25z",
-      "name": "Tran Bo",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/tran-bo-4zdrvrg25z",
-      "x": "https://x.com/ace9vn",
-      "projects": [
-        {
-          "name": "BoPay",
-          "url": "https://boarcpay.vercel.app/"
-        }
-      ],
-      "tier": 2,
-      "avatar": "/avatars/arc-4zdrvrg25z.jpg",
-      "points": 5008,
-      "pointsUpdatedAt": "2026-12-29"
+      "avatar": "/avatars/criptopoeta.jpg",
+      "hidden": true
     },
     {
       "id": "hieu-nguyen-p3v1lnhgop",
@@ -995,99 +104,40 @@
         }
       ],
       "tier": 2,
-      "avatar": "/avatars/arc-p3v1lnhgop.jpg",
-      "points": 8927,
-      "pointsUpdatedAt": "2026-12-29"
+      "avatar": "/avatars/arc-p3v1lnhgop.jpg"
     },
     {
-      "id": "adam-z-2fcb3q2co0",
-      "name": "Adam Z",
+      "id": "christopher-ekom-btcmoney-4uuihvilre",
+      "name": "Christopher Ekom (BTCmoney)",
       "bio": "",
       "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/adam-z-2fcb3q2co0",
-      "x": "https://x.com/th787252",
+      "arcHouse": "https://community.arc.io/home/users/christopher-ekom-btcmoney-4uuihvilre",
+      "x": "https://x.com/btcmonie",
       "projects": [
         {
-          "name": "Arc Nexus",
-          "url": "https://arc-nexus-hub.vercel.app"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/arc-2fcb3q2co0.jpg",
-      "points": 1860,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "thanh-han-f9gqc1rv7w",
-      "name": "Thanh Han",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/thanh-han-f9gqc1rv7w",
-      "x": "https://x.com/tboiz6868",
-      "projects": [
-        {
-          "name": "CRAPAY",
-          "url": "https://crapay.xyz/"
-        }
-      ],
-      "tier": 1,
-      "avatar": "/avatars/arc-f9gqc1rv7w.jpg",
-      "points": 2961,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "anh-dang-ug3u8hikob",
-      "name": "Anh Dang",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/anh-dang-ug3u8hikob",
-      "x": "https://x.com/daniviecmii",
-      "projects": [
-        {
-          "name": "Amonix Wallet",
-          "url": "https://amonixwallet.com/"
+          "name": "UnitFlow",
+          "url": "https://www.unitflow.finance/"
         }
       ],
       "tier": 2,
-      "avatar": "/avatars/arc-ug3u8hikob.jpg",
-      "points": 5111,
-      "pointsUpdatedAt": "2026-12-29"
+      "avatar": "/avatars/btcmonie.jpg",
+      "hidden": true
     },
     {
-      "id": "phong-vu-8o0qd8l9db",
-      "name": "Phong Vu",
+      "id": "thu-phuong-ngo-id1xbdv6cd",
+      "name": "Thu Phương Ngô",
       "bio": "",
       "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/phong-vu-8o0qd8l9db",
-      "x": "https://x.com/Fawkes_Alpha1",
+      "arcHouse": "https://community.arc.io/home/users/thu-phuong-ngo-id1xbdv6cd",
+      "x": "https://x.com/DuckSentient",
       "projects": [
         {
-          "name": "Settle",
-          "url": "https://getsettle.vercel.app"
+          "name": "Arklake",
+          "url": "https://www.arklake.site/"
         }
       ],
-      "tier": 1,
-      "avatar": "/avatars/arc-8o0qd8l9db.jpg",
-      "points": 3379,
-      "pointsUpdatedAt": "2026-12-29"
-    },
-    {
-      "id": "lecter-vu-cpgz850i7k",
-      "name": "Lecter Vu",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/lecter-vu-cpgz850i7k",
-      "x": "https://x.com/Lecter_XFinance",
-      "projects": [
-        {
-          "name": "Vitael",
-          "url": "https://www.vitael.xyz/"
-        }
-      ],
-      "tier": 3,
-      "avatar": "/avatars/arc-cpgz850i7k.jpg",
-      "points": 31671,
-      "pointsUpdatedAt": "2026-12-29"
+      "tier": 2,
+      "avatar": "/avatars/arc-id1xbdv6cd.jpg"
     },
     {
       "id": "roman-bos-4yarq9iali",
@@ -1104,9 +154,199 @@
       ],
       "tier": 2,
       "avatar": "/avatars/arc-4yarq9iali.jpg",
-      "points": 6808,
-      "hidden": true,
-      "pointsUpdatedAt": "2026-12-02"
+      "hidden": true
+    },
+    {
+      "id": "trong-duc-nguyen-fjxuwmwrkp",
+      "name": "Trong Duc Nguyen",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/trong-duc-nguyen-fjxuwmwrkp",
+      "x": "https://x.com/Trong_Hatachi",
+      "projects": [
+        {
+          "name": "FluxAgent",
+          "url": "https://flux-agent.xyz/"
+        }
+      ],
+      "tier": 2,
+      "avatar": "/avatars/arc-fjxuwmwrkp.jpg"
+    },
+    {
+      "id": "still-gm-ldgp4jb4v3",
+      "name": "Still gm",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/still-gm-ldgp4jb4v3",
+      "x": "https://x.com/still_gm",
+      "projects": [
+        {
+          "name": "LuckyPot",
+          "url": "https://luckypot.cc/"
+        }
+      ],
+      "tier": 2,
+      "avatar": "/avatars/still_gm.jpg"
+    },
+    {
+      "id": "anh-luong-zr3kv2n0zm",
+      "name": "Anh Luong",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/anh-luong-zr3kv2n0zm",
+      "x": "https://x.com/Hydra12351",
+      "projects": [
+        {
+          "name": "LumenFi",
+          "url": "https://lumenfi.pages.dev/"
+        }
+      ],
+      "tier": 2,
+      "avatar": "/avatars/hydra12351.jpg"
+    },
+    {
+      "id": "le-van-tuy-r6t60lrd1h",
+      "name": "Le Van Tuy",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/le-van-tuy-r6t60lrd1h",
+      "x": "https://x.com/levantuy",
+      "projects": [
+        {
+          "name": "DeFi Recipes",
+          "url": "https://www.defirecipes.com"
+        }
+      ],
+      "tier": 2,
+      "avatar": "/avatars/levantuy.jpg"
+    },
+    {
+      "id": "anh-dang-ug3u8hikob",
+      "name": "Anh Dang",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/anh-dang-ug3u8hikob",
+      "x": "https://x.com/daniviecmii",
+      "projects": [
+        {
+          "name": "Amonix Wallet",
+          "url": "https://amonixwallet.com/"
+        }
+      ],
+      "tier": 2,
+      "avatar": "/avatars/arc-ug3u8hikob.jpg"
+    },
+    {
+      "id": "miley-nguyen-fse4hzp4jk",
+      "name": "Miley Nguyen",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/miley-nguyen-fse4hzp4jk",
+      "x": "https://x.com/Miley_nguyen2k",
+      "projects": [
+        {
+          "name": "LootClaim",
+          "url": "https://www.lootclaim.xyz/"
+        }
+      ],
+      "tier": 2,
+      "avatar": "/avatars/miley_nguyen2k.jpg"
+    },
+    {
+      "id": "tran-bo-4zdrvrg25z",
+      "name": "Tran Bo",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/tran-bo-4zdrvrg25z",
+      "x": "https://x.com/ace9vn",
+      "projects": [
+        {
+          "name": "BoPay",
+          "url": "https://boarcpay.vercel.app/"
+        }
+      ],
+      "tier": 2,
+      "avatar": "/avatars/arc-4zdrvrg25z.jpg"
+    },
+    {
+      "id": "torin-559-nf5ylb4krc",
+      "name": "Torin 559",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/torin-559-nf5ylb4krc",
+      "x": "https://x.com/Torin_559",
+      "projects": [
+        {
+          "name": "FIMO Pay",
+          "url": "https://fimo-pay-v0.vercel.app/"
+        }
+      ],
+      "tier": 2,
+      "avatar": "/avatars/torin_559.jpg"
+    },
+    {
+      "id": "thanh-le-9n36brme0v",
+      "name": "thanh le",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/thanh-le-9n36brme0v",
+      "x": "https://x.com/nguyenle02920",
+      "projects": [
+        {
+          "name": "CreatorHub",
+          "url": "https://creatorhub.best/"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/nguyenle02920.jpg"
+    },
+    {
+      "id": "khois-vo-c8duhowkf2",
+      "name": "Khois vo",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/khois-vo-c8duhowkf2",
+      "x": "https://x.com/khois0512",
+      "projects": [
+        {
+          "name": "Vero",
+          "url": "https://verofi.vercel.app/"
+        }
+      ],
+      "tier": 2,
+      "avatar": "/avatars/khois0512.jpg"
+    },
+    {
+      "id": "thai-do-f0pu74unxh",
+      "name": "Thai Do",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/thai-do-f0pu74unxh",
+      "x": "https://x.com/ClownxEth",
+      "projects": [
+        {
+          "name": "ARC News",
+          "url": "https://arc-news.vercel.app/en"
+        }
+      ],
+      "tier": 2,
+      "avatar": "/avatars/clownxeth.jpg"
+    },
+    {
+      "id": "thanh-tran-xe9o5gpoct",
+      "name": "Thanh Tran",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/thanh-tran-xe9o5gpoct",
+      "x": "https://x.com/asher2222026",
+      "projects": [
+        {
+          "name": "MemeRoast",
+          "url": "https://memeroast.xyz/"
+        }
+      ],
+      "tier": 2,
+      "avatar": "/avatars/asher2222026.jpg"
     },
     {
       "id": "leonix0x-ta-v50auhtenv",
@@ -1122,9 +362,7 @@
         }
       ],
       "tier": 2,
-      "avatar": "/avatars/arc-v50auhtenv.jpg",
-      "points": 4448,
-      "pointsUpdatedAt": "2026-12-02"
+      "avatar": "/avatars/arc-v50auhtenv.jpg"
     },
     {
       "id": "hai-xuan-warg-bmf96qq1e5",
@@ -1140,9 +378,7 @@
         }
       ],
       "tier": 2,
-      "avatar": "/avatars/arc-bmf96qq1e5.jpg",
-      "points": 4413,
-      "pointsUpdatedAt": "2026-12-02"
+      "avatar": "/avatars/arc-bmf96qq1e5.jpg"
     },
     {
       "id": "duy-giap-j0ka1s69ah",
@@ -1158,9 +394,27 @@
         }
       ],
       "tier": 2,
-      "avatar": "/avatars/arc-j0ka1s69ah.jpg",
-      "points": 4347,
-      "pointsUpdatedAt": "2026-12-02"
+      "avatar": "/avatars/arc-j0ka1s69ah.jpg"
+    },
+    {
+      "id": "trung-duc-kgrexedbm1",
+      "name": "Trung Đức",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/trung-duc-kgrexedbm1",
+      "x": "https://x.com/0xDucky1st",
+      "projects": [
+        {
+          "name": "ResolveSignal",
+          "url": "https://resolvesignal.com/"
+        },
+        {
+          "name": "Arena ISS",
+          "url": "https://arenaiss.xyz"
+        }
+      ],
+      "tier": 2,
+      "avatar": "/avatars/0xducky1st.jpg"
     },
     {
       "id": "nguyen-thanh-ha-x4so3y7wsj",
@@ -1184,9 +438,7 @@
         }
       ],
       "tier": 2,
-      "avatar": "/avatars/arc-x4so3y7wsj.jpg",
-      "points": 4159,
-      "pointsUpdatedAt": "2026-12-02"
+      "avatar": "/avatars/arc-x4so3y7wsj.jpg"
     },
     {
       "id": "panda-beo-s1py9x6x5x",
@@ -1202,27 +454,40 @@
         }
       ],
       "tier": 1,
-      "avatar": "/avatars/arc-s1py9x6x5x.jpg",
-      "points": 4076,
-      "pointsUpdatedAt": "2026-12-29"
+      "avatar": "/avatars/arc-s1py9x6x5x.jpg"
     },
     {
-      "id": "quoc-vuong-w98helvan3",
-      "name": "Quoc Vuong",
+      "id": "henry-6whfjde36i",
+      "name": "henry .",
       "bio": "",
       "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/quoc-vuong-w98helvan3",
-      "x": "https://x.com/DG_doodles",
+      "arcHouse": "https://community.arc.io/home/users/henry-6whfjde36i",
+      "x": "https://x.com/henry58290",
       "projects": [
         {
-          "name": "HushCash",
-          "url": "https://link3.to/4VRMFC0T"
+          "name": "ArcVision",
+          "url": "https://www.arcvision.xyz/"
+        }
+      ],
+      "tier": 2,
+      "avatar": "/avatars/henry58290.jpg",
+      "hidden": true
+    },
+    {
+      "id": "long-le-82kz1lahrp",
+      "name": "Long le",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/long-le-82kz1lahrp",
+      "x": "https://x.com/Longlhu2Huu",
+      "projects": [
+        {
+          "name": "Hedgora",
+          "url": "https://www.hedgora.xyz/"
         }
       ],
       "tier": 1,
-      "avatar": "/avatars/arc-w98helvan3.jpg",
-      "points": 3375,
-      "pointsUpdatedAt": "2026-12-02"
+      "avatar": "/avatars/longlhu2huu.jpg"
     },
     {
       "id": "minh-duy-ezlsnbpha3",
@@ -1238,9 +503,191 @@
         }
       ],
       "tier": 1,
-      "avatar": "/avatars/arc-ezlsnbpha3.jpg",
-      "points": 3862,
-      "pointsUpdatedAt": "2026-12-29"
+      "avatar": "/avatars/arc-ezlsnbpha3.jpg"
+    },
+    {
+      "id": "nam-nguyen-z3kl2gw1da",
+      "name": "Nam Nguyen",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/nam-nguyen-z3kl2gw1da",
+      "x": "https://x.com/miamia5588",
+      "projects": [
+        {
+          "name": "LuckyDraw",
+          "url": "https://luckydraw-98.netlify.app/"
+        }
+      ],
+      "avatar": "/avatars/miamia5588.jpg"
+    },
+    {
+      "id": "trung-kts-xlvd9hs0m7",
+      "name": "Trung kts",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/trung-kts-xlvd9hs0m7",
+      "x": "https://x.com/trungkts29",
+      "projects": [
+        {
+          "name": "GigaWork",
+          "url": "https://gigawork.xyz/"
+        }
+      ],
+      "tier": 2,
+      "avatar": "/avatars/arc-xlvd9hs0m7.jpg"
+    },
+    {
+      "id": "bong-pink-06tip9uyn7",
+      "name": "Bong Pink",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/bong-pink-06tip9uyn7",
+      "x": "https://x.com/gbongpink",
+      "projects": [
+        {
+          "name": "Sabi",
+          "url": "https://sabi-arc.vercel.app/"
+        }
+      ],
+      "tier": 2,
+      "avatar": "/avatars/gbongpink.jpg"
+    },
+    {
+      "id": "toan-nhu-0jradhlrwe",
+      "name": "Toan Nhu",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/toan-nhu-0jradhlrwe",
+      "x": "https://x.com/Mermailapp",
+      "projects": [
+        {
+          "name": "Mermail",
+          "url": "https://mermail.app/"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/mermailapp.jpg"
+    },
+    {
+      "id": "hoang-long-n510vixjz0",
+      "name": "Hoàng Long",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/hoang-long-n510vixjz0",
+      "x": "https://x.com/0xbescient",
+      "projects": [
+        {
+          "name": "TapTip",
+          "url": "https://taptip.fun"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/0xbescient.jpg"
+    },
+    {
+      "id": "the-duy-fz8gdbez1w",
+      "name": "The Duy",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/the-duy-fz8gdbez1w",
+      "x": "https://x.com/Vesper988",
+      "projects": [
+        {
+          "name": "Arc Escrow",
+          "url": "https://arcescrow.netlify.app/"
+        }
+      ],
+      "avatar": "/avatars/vesper988.jpg"
+    },
+    {
+      "id": "phong-vu-8o0qd8l9db",
+      "name": "Phong Vu",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/phong-vu-8o0qd8l9db",
+      "x": "https://x.com/Fawkes_Alpha1",
+      "projects": [
+        {
+          "name": "Settle",
+          "url": "https://getsettle.vercel.app"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/arc-8o0qd8l9db.jpg"
+    },
+    {
+      "id": "quoc-vuong-w98helvan3",
+      "name": "Quoc Vuong",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/quoc-vuong-w98helvan3",
+      "x": "https://x.com/DG_doodles",
+      "projects": [
+        {
+          "name": "HushCash",
+          "url": "https://link3.to/4VRMFC0T"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/arc-w98helvan3.jpg"
+    },
+    {
+      "id": "ha-manh-mj2kbh1ps5",
+      "name": "Ha Manh",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/ha-manh-mj2kbh1ps5",
+      "x": "https://x.com/havanmanh73",
+      "projects": [
+        {
+          "name": "Vietphin",
+          "url": "https://vietphin.netlify.app/"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/havanmanh73.jpg"
+    },
+    {
+      "id": "thanh-han-f9gqc1rv7w",
+      "name": "Thanh Han",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/thanh-han-f9gqc1rv7w",
+      "x": "https://x.com/tboiz6868",
+      "projects": [
+        {
+          "name": "CRAPAY",
+          "url": "https://crapay.xyz/"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/arc-f9gqc1rv7w.jpg"
+    },
+    {
+      "id": "ho-anh-nhat-5bgb2b8w9g",
+      "name": "Ho Anh nhat",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/ho-anh-nhat-5bgb2b8w9g",
+      "x": "https://x.com/nhatho123",
+      "projects": [],
+      "tier": 1
+    },
+    {
+      "id": "thang-villas-stp0g2v33r",
+      "name": "Thang villas",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/thang-villas-stp0g2v33r",
+      "x": "https://x.com/Thangvillas_",
+      "projects": [
+        {
+          "name": "MironPay",
+          "url": "https://mironpay.xyz/"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/thangvillas_.jpg"
     },
     {
       "id": "phuc-thanh-emknp5y2hp",
@@ -1256,9 +703,88 @@
         }
       ],
       "tier": 1,
-      "avatar": "/avatars/arc-emknp5y2hp.jpg",
-      "points": 2915,
-      "pointsUpdatedAt": "2026-12-29"
+      "avatar": "/avatars/arc-emknp5y2hp.jpg"
+    },
+    {
+      "id": "duong-sang-i096qyhpqx",
+      "name": "Duong Sang",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/duong-sang-i096qyhpqx",
+      "x": "https://x.com/mrcoc0x",
+      "projects": [
+        {
+          "name": "AuraOn",
+          "url": "https://AuraOn.xyz/"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/mrcoc0x.jpg"
+    },
+    {
+      "id": "liem-chau-vedrk846k1",
+      "name": "Liem Chau",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/liem-chau-vedrk846k1",
+      "x": "https://x.com/liemdak",
+      "projects": [
+        {
+          "name": "Bubble",
+          "url": "https://bubblearc.xyz"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/liemdak.jpg"
+    },
+    {
+      "id": "huy-manh-nguyen-6e4wingd2k",
+      "name": "Huy Manh Nguyen",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/huy-manh-nguyen-6e4wingd2k",
+      "x": "https://x.com/0xKhang",
+      "projects": [
+        {
+          "name": "Statio",
+          "url": "https://arcstation.xyz"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/0xkhang.jpg"
+    },
+    {
+      "id": "chuan-thien-xqtvv615b5",
+      "name": "Chuẩn Thiện",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/chuan-thien-xqtvv615b5",
+      "x": "https://x.com/thienchuanx",
+      "projects": [
+        {
+          "name": "FlowLock",
+          "url": "https://flow-lock-gamma.vercel.app"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/thienchuanx.jpg"
+    },
+    {
+      "id": "hey-fab-n3wwbr1hvy",
+      "name": "Hey Fab",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/hey-fab-n3wwbr1hvy",
+      "x": "https://x.com/cd_sh73839",
+      "projects": [
+        {
+          "name": "Arc Broadcast",
+          "url": "https://arc-broadcast.vercel.app/"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/cd_sh73839.jpg",
+      "hidden": true
     },
     {
       "id": "tran-hoa-otaj4kogwq",
@@ -1274,9 +800,71 @@
         }
       ],
       "tier": 1,
-      "avatar": "/avatars/arc-otaj4kogwq.jpg",
-      "points": 2348,
-      "pointsUpdatedAt": "2026-12-02"
+      "avatar": "/avatars/arc-otaj4kogwq.jpg"
+    },
+    {
+      "id": "handles-x-iuqdjj8jvz",
+      "name": "handles x",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/handles-x-iuqdjj8jvz",
+      "x": "https://x.com/Henry_xdb",
+      "projects": [
+        {
+          "name": "CerealAI",
+          "url": "https://cerealai.netlify.app/"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/henry_xdb.jpg"
+    },
+    {
+      "id": "kay-d-d95fg72n9b",
+      "name": "Kay D",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/kay-d-d95fg72n9b",
+      "x": "https://x.com/kayd349",
+      "projects": [
+        {
+          "name": "Pons Network",
+          "url": "https://pons.sh/"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/kayd349.jpg"
+    },
+    {
+      "id": "nhat-khanh-p8v9s5mzvy",
+      "name": "Nhat Khanh",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/nhat-khanh-p8v9s5mzvy",
+      "x": "https://x.com/nhatkhanhc1k",
+      "projects": [
+        {
+          "name": "ArcNest",
+          "url": "https://arcnest-home.pages.dev/"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/nhatkhanhc1k.jpg"
+    },
+    {
+      "id": "duc-quan-tran-txnc55jj1h",
+      "name": "Duc Quan Tran",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/duc-quan-tran-txnc55jj1h",
+      "x": "https://x.com/LamChanThong",
+      "projects": [
+        {
+          "name": "Dark Route",
+          "url": "https://www.darkroute.top/"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/lamchanthong.jpg"
     },
     {
       "id": "hai-phan-l3bx5xojsa",
@@ -1292,9 +880,55 @@
         }
       ],
       "tier": 1,
-      "avatar": "/avatars/arc-l3bx5xojsa.jpg",
-      "points": 2068,
-      "pointsUpdatedAt": "2026-12-02"
+      "avatar": "/avatars/arc-l3bx5xojsa.jpg"
+    },
+    {
+      "id": "long-dc-dgtjlk9qdh",
+      "name": "Long DC",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/long-dc-dgtjlk9qdh",
+      "x": "https://x.com/0xLongDC",
+      "projects": [
+        {
+          "name": "Prizee",
+          "url": "https://prizee.xyz"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/0xlongdc.jpg"
+    },
+    {
+      "id": "nguyen-minh-huy-rds3uyhvam",
+      "name": "Nguyen Minh Huy",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/nguyen-minh-huy-rds3uyhvam",
+      "x": "https://x.com/nhunghuytam",
+      "projects": [
+        {
+          "name": "FlowUSD",
+          "url": "https://flowusdapp.vercel.app/"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/nhunghuytam.jpg"
+    },
+    {
+      "id": "adam-z-2fcb3q2co0",
+      "name": "Adam Z",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/adam-z-2fcb3q2co0",
+      "x": "https://x.com/th787252",
+      "projects": [
+        {
+          "name": "Arc Nexus",
+          "url": "https://arc-nexus-hub.vercel.app"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/arc-2fcb3q2co0.jpg"
     },
     {
       "id": "rot-nguyen-c5mycjkojc",
@@ -1310,9 +944,7 @@
         }
       ],
       "tier": 1,
-      "avatar": "/avatars/arc-c5mycjkojc.jpg",
-      "points": 1839,
-      "pointsUpdatedAt": "2026-12-02"
+      "avatar": "/avatars/arc-c5mycjkojc.jpg"
     },
     {
       "id": "c-nga-c6w8euwic2",
@@ -1328,9 +960,23 @@
         }
       ],
       "tier": 1,
-      "avatar": "/avatars/arc-c6w8euwic2.jpg",
-      "points": 1833,
-      "pointsUpdatedAt": "2026-12-02"
+      "avatar": "/avatars/arc-c6w8euwic2.jpg"
+    },
+    {
+      "id": "tuyen-truong-eka9fp24xa",
+      "name": "Tuyen Truong",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/tuyen-truong-eka9fp24xa",
+      "x": "https://x.com/tuyentruong2021",
+      "projects": [
+        {
+          "name": "Stabio Flow",
+          "url": "https://www.stabioflow.xyz/"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/tuyentruong2021.jpg"
     },
     {
       "id": "sophia-gems-uhqs46otly",
@@ -1346,9 +992,150 @@
         }
       ],
       "tier": 1,
-      "avatar": "/avatars/arc-uhqs46otly.jpg",
-      "points": 1760,
-      "pointsUpdatedAt": "2026-12-29"
+      "avatar": "/avatars/arc-uhqs46otly.jpg"
+    },
+    {
+      "id": "hoang-anh-u1frz73ir8",
+      "name": "Hoang Anh",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/hoang-anh-u1frz73ir8",
+      "x": "https://x.com/HoanganhQue",
+      "projects": [
+        {
+          "name": "T-Rex Run Game",
+          "url": "https://graceful-capybara-a83282.netlify.app/"
+        }
+      ],
+      "tier": 1
+    },
+    {
+      "id": "le-van-hung-khzln0qdd9",
+      "name": "Lê Văn Hùng",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/le-van-hung-khzln0qdd9",
+      "x": "https://x.com/lvhcopmeomeo",
+      "projects": [
+        {
+          "name": "StoreScope AI",
+          "url": "https://storescope-ai.vercel.app/"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/arc-khzln0qdd9.jpg"
+    },
+    {
+      "id": "hoang-dao-fujitora-0zhwae6fqy",
+      "name": "HOANG DAO (Fujitora)",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/hoang-dao-fujitora-0zhwae6fqy",
+      "x": "https://x.com/fujitora_eth",
+      "projects": [
+        {
+          "name": "ChainMap",
+          "url": "https://arcmap-final.vercel.app/"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/fujitora_eth.jpg"
+    },
+    {
+      "id": "minh-ho-78oiqaltrs",
+      "name": "Minh Ho",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/minh-ho-78oiqaltrs",
+      "x": "https://x.com/minhhnob",
+      "projects": [
+        {
+          "name": "Triparc",
+          "url": "https://www.triparc.online/"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/minhhnob.jpg"
+    },
+    {
+      "id": "daniel-pham-wp1vjf4tiy",
+      "name": "Daniel Pham",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/daniel-pham-wp1vjf4tiy",
+      "x": "https://x.com/610xDaniel",
+      "projects": [
+        {
+          "name": "Exerlayer",
+          "url": "https://exerlayer.vercel.app"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/610xdaniel.jpg"
+    },
+    {
+      "id": "tran-thuy-j75gs9xonl",
+      "name": "Tran Thuy",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/tran-thuy-j75gs9xonl",
+      "x": "https://x.com/NguyenAn1315380",
+      "projects": [
+        {
+          "name": "Arc AI Agent",
+          "url": "https://arcaiagent.xyz/"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/nguyenan1315380.jpg"
+    },
+    {
+      "id": "anh-tu-y875u2ingk",
+      "name": "Anh Tu",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/anh-tu-y875u2ingk",
+      "x": "https://x.com/dezzyyy_eth",
+      "projects": [
+        {
+          "name": "StyleLock",
+          "url": "https://style-lock-dusky.vercel.app/"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/dezzyyy_eth.jpg"
+    },
+    {
+      "id": "pu-pu-6it5ugphz3",
+      "name": "Pu Pu",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/pu-pu-6it5ugphz3",
+      "x": "https://x.com/X_Pu_Pu",
+      "projects": [
+        {
+          "name": "PupuWeb3",
+          "url": "https://www.pupuweb3.com/"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/x_pu_pu.jpg"
+    },
+    {
+      "id": "vu-tang-goakfr6v8p",
+      "name": "Vu Tang",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/vu-tang-goakfr6v8p",
+      "x": "https://x.com/vovivothien",
+      "projects": [
+        {
+          "name": "Keryx",
+          "url": "https://keryx.cc/"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/vovivothien.jpg"
     },
     {
       "id": "le-khanh-toan-3j9fh6lnlh",
@@ -1364,9 +1151,68 @@
         }
       ],
       "tier": 1,
-      "avatar": "/avatars/arc-3j9fh6lnlh.jpg",
-      "points": 975,
-      "pointsUpdatedAt": "2026-12-29"
+      "avatar": "/avatars/arc-3j9fh6lnlh.jpg"
+    },
+    {
+      "id": "mai-quoc-binh-aglh79xsrl",
+      "name": "Mai Quoc Binh",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/mai-quoc-binh-aglh79xsrl",
+      "x": "https://x.com/binhbethc",
+      "projects": [
+        {
+          "name": "MMArena",
+          "url": "https://mmarena.online/"
+        }
+      ],
+      "tier": 1,
+      "avatar": "/avatars/binhbethc.jpg"
+    },
+    {
+      "id": "le-thanh-d6zwhgsvtv",
+      "name": "Lê Thành",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/le-thanh-d6zwhgsvtv",
+      "x": "https://x.com/leethanh21652",
+      "projects": [
+        {
+          "name": "ArcMarket",
+          "url": "https://src-weld-alpha.vercel.app/"
+        }
+      ],
+      "avatar": "/avatars/leethanh21652.jpg"
+    },
+    {
+      "id": "khoa-cao-rmut8xa4ql",
+      "name": "Khoa Cao",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/khoa-cao-rmut8xa4ql",
+      "x": "https://x.com/under30bnb",
+      "projects": [
+        {
+          "name": "Arc Pay",
+          "url": "https://arc1pay.vercel.app/"
+        }
+      ],
+      "avatar": "/avatars/under30bnb.jpg"
+    },
+    {
+      "id": "quoc-nguyen-viet-om9wdna8jo",
+      "name": "Quoc Nguyen Viet",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/quoc-nguyen-viet-om9wdna8jo",
+      "x": "https://x.com/ekudo042",
+      "projects": [
+        {
+          "name": "Gnomi",
+          "url": "https://gnomi.fun/"
+        }
+      ],
+      "avatar": "/avatars/ekudo042.jpg"
     },
     {
       "id": "zuobai-le-urc5lgngqo",
@@ -1382,9 +1228,22 @@
         }
       ],
       "tier": 1,
-      "avatar": "/avatars/arc-urc5lgngqo.jpg",
-      "points": 547,
-      "pointsUpdatedAt": "2026-12-02"
+      "avatar": "/avatars/arc-urc5lgngqo.jpg"
+    },
+    {
+      "id": "duy-quang-kf2qfewfok",
+      "name": "Duy Quang",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/duy-quang-kf2qfewfok",
+      "x": "https://x.com/Tunisback2025",
+      "projects": [
+        {
+          "name": "Arc Hub",
+          "url": "https://archub-swart.vercel.app/"
+        }
+      ],
+      "avatar": "/avatars/tunisback2025.jpg"
     },
     {
       "id": "ken-crypto-56yfdizk1f",
@@ -1399,9 +1258,37 @@
           "url": "https://arc.cleanprivacy.org"
         }
       ],
-      "avatar": "/avatars/arc-56yfdizk1f.jpg",
-      "points": 255,
-      "pointsUpdatedAt": "2026-12-29"
+      "avatar": "/avatars/arc-56yfdizk1f.jpg"
+    },
+    {
+      "id": "augustin-xdev-rlmtcdg41v",
+      "name": "Augustin xDev",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/augustin-xdev-rlmtcdg41v",
+      "x": "https://x.com/AugustinXdev",
+      "projects": [
+        {
+          "name": "GigsEscrow",
+          "url": "https://gigsescrow.com"
+        }
+      ],
+      "avatar": "/avatars/augustinxdev.jpg"
+    },
+    {
+      "id": "son-tran-jqhtsqbb89",
+      "name": "Son Tran",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/son-tran-jqhtsqbb89",
+      "x": "https://x.com/sonpink8386",
+      "projects": [
+        {
+          "name": "Ninjaverse",
+          "url": "https://ninjaverse.xyz/"
+        }
+      ],
+      "avatar": "/avatars/sonpink8386.jpg"
     },
     {
       "id": "dai-nguyen-8tnuk2aecj",
@@ -1416,56 +1303,7 @@
           "url": "https://linktr.ee/cryptozoom365"
         }
       ],
-      "avatar": "/avatars/arc-8tnuk2aecj.jpg",
-      "points": 72,
-      "pointsUpdatedAt": "2026-12-02"
-    },
-    {
-      "id": "lily-hoang-r1cioogijj",
-      "name": "Lily Hoang",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/lily-hoang-r1cioogijj",
-      "x": "https://x.com/LilyHoang210",
-      "projects": [
-        {
-          "name": "Fundline",
-          "url": "https://fundline.xyz/"
-        }
-      ],
-      "tier": 2,
-      "avatar": "/avatars/lilyhoang210.jpg",
-      "points": 6348,
-      "pointsUpdatedAt": "2026-12-02"
-    },
-    {
-      "id": "hoang-anh-u1frz73ir8",
-      "name": "Hoang Anh",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/hoang-anh-u1frz73ir8",
-      "x": "https://x.com/HoanganhQue",
-      "projects": [
-        {
-          "name": "T-Rex Run Game",
-          "url": "https://graceful-capybara-a83282.netlify.app/"
-        }
-      ],
-      "tier": 1,
-      "points": 1649,
-      "pointsUpdatedAt": "2026-12-02"
-    },
-    {
-      "id": "ho-anh-nhat-5bgb2b8w9g",
-      "name": "Ho Anh nhat",
-      "bio": "",
-      "tags": [],
-      "arcHouse": "https://community.arc.io/home/users/ho-anh-nhat-5bgb2b8w9g",
-      "x": "https://x.com/nhatho123",
-      "projects": [],
-      "tier": 1,
-      "points": 2959,
-      "pointsUpdatedAt": "2026-12-02"
+      "avatar": "/avatars/arc-8tnuk2aecj.jpg"
     }
   ]
 }

@@ -5,7 +5,7 @@ import {
   type Simulation,
   type SimulationNodeDatum,
 } from 'd3-force'
-import { isDead, ownerNames, showPoints, type BoardItem } from '@/data/types'
+import { isDead, ownerNames, type BoardItem } from '@/data/types'
 import MemberBubble from './MemberBubble'
 import ProjectBubble from './ProjectBubble'
 import { circleSize } from './bubbleMetrics'
@@ -132,7 +132,7 @@ export default function BubbleBoard({
         {items.map((item) => {
           const label = item.project
             ? `${item.project.name}, của ${ownerNames(item)}${item.project.linkStatus === 'dead' ? ', link không mở được' : ''}`
-            : `${item.member.name}, ${item.member.projects.length} dự án${item.member.points === undefined ? '' : `, ${showPoints(item.member.points)}`}${isDead(item) ? ', website không mở được' : ''}`
+            : `${item.member.name}, ${item.member.projects.length} dự án${isDead(item) ? ', website không mở được' : ''}`
           return (
             <div
               key={item.key}

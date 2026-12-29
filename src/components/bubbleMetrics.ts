@@ -1,4 +1,4 @@
-/** Height reserved under each bubble for its two label lines: name, then points (people) or builder name (projects). */
+/** Height reserved under each bubble for its two label lines: name, then builder name (projects). */
 export const LABEL_H = 39
 /** Font size of the first line, and of the second. */
 export const nameFont = (cell: number) => (cell < 60 ? 9 : cell < 84 ? 10 : cell < 140 ? 12 : 15)

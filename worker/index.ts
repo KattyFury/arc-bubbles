@@ -296,7 +296,9 @@ async function approved(env: Env): Promise<Additions> {
   for (const r of await linkRows(env.DB)) {
     links[r.key] = { status: r.status, http: r.http, checkedAt: vietnamDay(r.checked_at) }
   }
-  return { people, changes: changes as unknown as Additions['changes'], links }
+  // Points are private: only the order they give leaves the worker.
+  const order = (await env.DB.prepare('SELECT member_id AS id FROM points ORDER BY points DESC').all()).results.map((r) => (r as { id: string }).id)
+  return { people, changes: changes as unknown as Additions['changes'], links, order }
 }
 
 export default {

@@ -37,3 +37,9 @@ CREATE TABLE IF NOT EXISTS links (
   fails INTEGER NOT NULL DEFAULT 0,
   checked_at INTEGER NOT NULL
 );
+-- Private: Arc House points, never sent to the browser.
+CREATE TABLE IF NOT EXISTS points (
+  member_id TEXT PRIMARY KEY,
+  points INTEGER NOT NULL,
+  updated_at TEXT
+);
