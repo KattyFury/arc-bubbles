@@ -1,5 +1,5 @@
 // Draws the board as it is arranged on screen (the whole scroll height) into a PNG and downloads it.
-import { ownerNames, showPoints, type BoardItem } from '@/data/types'
+import { isDead, ownerNames, showPoints, type BoardItem } from '@/data/types'
 import { circleSize, LABEL_H, nameFont, ownerFont, rimSize, starMetrics } from '@/components/bubbleMetrics'
 import { domainOf, initialsOf, tileColor } from './favicon'
 
@@ -88,10 +88,11 @@ function drawBubble(
   const cy = top + r
   const name = item.project?.name ?? item.member.name
 
+  const dead = isDead(item)
   const rim = ctx.createRadialGradient(cx, cy, 0, cx, cy, r)
-  rim.addColorStop(0.58, '#ffffff')
-  rim.addColorStop(0.66, '#bfdcff')
-  rim.addColorStop(1, '#8fc0ff')
+  rim.addColorStop(0.58, dead ? '#ffd9de' : '#ffffff')
+  rim.addColorStop(0.66, dead ? '#ffc2ca' : '#bfdcff')
+  rim.addColorStop(1, dead ? '#f59aa7' : '#8fc0ff')
   circle(ctx, cx, cy, r)
   ctx.fillStyle = rim
   ctx.fill()
@@ -115,6 +116,12 @@ function drawBubble(
     ctx.font = `700 ${Math.round(d * 0.34)}px 'Baloo 2', sans-serif`
     ctx.fillText(initialsOf(name), cx, cy)
   }
+  // Same look as .soap-dead: the picture at 45% over pale red.
+  if (dead) {
+    ctx.globalAlpha = 0.55
+    ctx.fillStyle = '#ffd9de'
+    ctx.fillRect(cx - inner, cy - inner, inner * 2, inner * 2)
+  }
   ctx.restore()
 
   const tier = item.project ? 0 : item.member.tier
@@ -125,23 +132,23 @@ function drawBubble(
     star(ctx, cx + radius * Math.cos(angle), cy + radius * Math.sin(angle), size / 2)
   }
 
-  const dead = item.project?.linkStatus === 'dead'
+  const marked = dead && Boolean(item.project)
   const size1 = nameFont(cell)
   if (compact) {
-    if (dead) deadMark(ctx, cx + r - 7, cy - r + 7, 14)
+    if (marked) deadMark(ctx, cx + r - 7, cy - r + 7, 14)
     ctx.fillStyle = INK
     ctx.font = `700 ${size1}px Nunito, sans-serif`
     ctx.fillText(fit(ctx, name, cell - 4), cx, top + d + 4 + size1 * 0.65)
     return
   }
-  const mark = dead ? size1 + 4 : 0
+  const mark = marked ? size1 + 4 : 0
   ctx.fillStyle = INK
   ctx.font = `700 ${size1}px Nunito, sans-serif`
   const line = fit(ctx, name, cell - 8 - mark)
   const half = ctx.measureText(line).width / 2
   const y = top + d + 16
   ctx.fillText(line, cx - mark / 2, y)
-  if (dead) deadMark(ctx, cx + half + 2, y, size1)
+  if (marked) deadMark(ctx, cx + half + 2, y, size1)
   const second = item.project ? ownerNames(item) : item.member.points === undefined ? '' : showPoints(item.member.points)
   ctx.fillStyle = SUBTLE
   ctx.font = `600 ${ownerFont(cell)}px Nunito, sans-serif`

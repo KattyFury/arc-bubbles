@@ -5,7 +5,7 @@ import ModeSwitch from '@/components/ModeSwitch'
 import Toolbar from '@/components/Toolbar'
 import AddDialog from '@/components/AddDialog'
 import EditDialog from '@/components/EditDialog'
-import { ArrowDownWideNarrow, Camera, FileText } from 'lucide-react'
+import { ArrowDownWideNarrow, Camera, FileText, Plus } from 'lucide-react'
 import { toast } from 'sonner'
 import { exportBoard } from '@/lib/exportBoard'
 import { exportDocx } from '@/lib/exportDocx'
@@ -206,10 +206,6 @@ export default function App() {
           onEnter={handleEnter}
           onLeave={handleLeave}
           onSelect={handleSelect}
-          onAdd={() => {
-            close()
-            setAdding(true)
-          }}
         />
         {visible.length === 0 ? (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-6 text-center">
@@ -236,22 +232,36 @@ export default function App() {
         ) : null}
       </main>
 
-      <footer className="flex items-center justify-between gap-4 px-4 pb-3 pt-1 sm:px-8">
-        <ModeSwitch
-          mode={mode}
-          onMode={(m) => {
+      <footer className="grid grid-cols-[1fr_auto_1fr] items-center gap-1 px-3 pb-3 pt-1 sm:gap-4 sm:px-8">
+        <div className="flex">
+          <ModeSwitch
+            mode={mode}
+            onMode={(m) => {
+              close()
+              setMode(m)
+            }}
+          />
+        </div>
+        <button
+          type="button"
+          onClick={() => {
             close()
-            setMode(m)
+            setAdding(true)
           }}
-        />
-        <div className="flex min-w-0 items-center gap-3">
-          <p className="hidden min-w-0 truncate text-[11px] text-arc-subtle sm:block">
+          aria-label="Thêm builder hoặc dự án"
+          className="puff mb-1 flex h-14 w-14 items-center justify-center gap-2 rounded-full bg-arc-accent text-lg font-extrabold text-white sm:w-auto sm:px-8"
+        >
+          <Plus size={28} strokeWidth={3} aria-hidden="true" />
+          <span className="hidden sm:inline">Thêm builder</span>
+        </button>
+        <div className="flex min-w-0 items-center justify-end gap-0.5 sm:gap-3">
+          <p className="hidden min-w-0 truncate text-[11px] text-arc-subtle lg:block">
             {mode === 'people' ? (
               <>
                 <span className="text-[#ffc531]">★</span> Cấp Architect trên Arc House, tối đa 3 sao.{' '}
               </>
             ) : null}
-            {IS_SAMPLE ? 'Đang hiện dữ liệu mẫu. ' : ''}Bấm bong bóng + để thêm người hoặc dự án.
+            {IS_SAMPLE ? 'Đang hiện dữ liệu mẫu.' : ''}
           </p>
           <label
             title="Sắp xếp theo point"
@@ -290,7 +300,7 @@ export default function App() {
             type="button"
             onClick={() =>
               exportDocx(
-                builders,
+                orderItems(buildItems(builders, 'people'), 'default').map((item) => item.member),
                 `Builder ${COMMUNITY}`,
                 `${builders.length} builder · ${projectCount} dự án · ${new Date().toLocaleDateString('vi-VN')}`,
               )

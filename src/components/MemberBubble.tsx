@@ -9,6 +9,7 @@ interface Props {
   /** Outer cell diameter (bubble + label). */
   cell: number
   compact?: boolean
+  dead?: boolean
 }
 
 /** Arc House Architect badge: one star per tier, along the lower arc of the circle. */
@@ -39,7 +40,7 @@ function TierStars({ tier, d }: { tier: number; d: number }) {
   )
 }
 
-export default function MemberBubble({ member, cell, compact = false }: Props) {
+export default function MemberBubble({ member, cell, compact = false, dead = false }: Props) {
   const d = circleSize(cell, compact)
   const [broken, setBroken] = useState(false)
   const showImage = Boolean(member.avatar) && !broken
@@ -47,7 +48,7 @@ export default function MemberBubble({ member, cell, compact = false }: Props) {
   return (
     <div className="flex flex-col items-center" style={{ width: cell }}>
       <div className="relative" style={{ width: d, height: d }}>
-        <div className="soap h-full w-full" style={{ padding: rimSize(d) }}>
+        <div className={`soap h-full w-full ${dead ? 'soap-dead' : ''}`} style={{ padding: rimSize(d) }}>
           <div className="h-full w-full overflow-hidden rounded-full" style={{ background: tileColor(member.id) }}>
           {showImage ? (
             <img

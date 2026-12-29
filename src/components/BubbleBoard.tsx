@@ -5,10 +5,9 @@ import {
   type Simulation,
   type SimulationNodeDatum,
 } from 'd3-force'
-import { ownerNames, showPoints, type BoardItem } from '@/data/types'
+import { isDead, ownerNames, showPoints, type BoardItem } from '@/data/types'
 import MemberBubble from './MemberBubble'
 import ProjectBubble from './ProjectBubble'
-import AddBubble from './AddBubble'
 import { circleSize } from './bubbleMetrics'
 import { boardLayout, placeBubbles } from './boardLayout'
 
@@ -32,11 +31,7 @@ interface Props {
   onEnter: (item: BoardItem, rect: DOMRect) => void
   onLeave: () => void
   onSelect: (item: BoardItem, rect: DOMRect) => void
-  /** Opens the Add dialog from the four corner + bubbles. */
-  onAdd: () => void
 }
-
-const CORNERS = ['add:t', 'add:b', 'add:l', 'add:r'] as const
 
 function prefersReducedMotion(): boolean {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -50,7 +45,6 @@ export default function BubbleBoard({
   onEnter,
   onLeave,
   onSelect,
-  onAdd,
 }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const [box, setBox] = useState({ w: 0, h: 0 })
@@ -71,16 +65,15 @@ export default function BubbleBoard({
   }, [])
 
   // Every screen: the biggest grid that shows everyone without scrolling.
-  const grid = useMemo(() => boardLayout(total, CORNERS.length, box.w, box.h), [total, box])
+  const grid = useMemo(() => boardLayout(total, box.w, box.h), [total, box])
   const { compact, cell } = grid
   const stageW = box.w
   const stageH = box.h
-  const addKeys = compact ? CORNERS.slice(0, 1) : CORNERS
 
   useEffect(() => {
     if (stageW === 0 || stageH === 0) return
     const r = cell / 2
-    const homes = placeBubbles(grid, items.map((item) => item.key), addKeys, stageW)
+    const homes = placeBubbles(grid, items.map((item) => item.key), stageW)
     const draw = (key: string, x: number, y: number) => {
       positions.current.set(key, { x, y })
       const el = els.current.get(key)
@@ -123,7 +116,6 @@ export default function BubbleBoard({
       sim.stop()
       simRef.current = null
     }
-    // addKeys follows compact, which is part of grid.
   }, [items, cell, stageW, stageH, reduced, grid])
 
   useEffect(() => {
@@ -140,7 +132,7 @@ export default function BubbleBoard({
         {items.map((item) => {
           const label = item.project
             ? `${item.project.name}, của ${ownerNames(item)}${item.project.linkStatus === 'dead' ? ', link không mở được' : ''}`
-            : `${item.member.name}, ${item.member.projects.length} dự án${item.member.points === undefined ? '' : `, ${showPoints(item.member.points)}`}`
+            : `${item.member.name}, ${item.member.projects.length} dự án${item.member.points === undefined ? '' : `, ${showPoints(item.member.points)}`}${isDead(item) ? ', website không mở được' : ''}`
           return (
             <div
               key={item.key}
@@ -175,7 +167,7 @@ export default function BubbleBoard({
                 style={{ width: cell, height: cell, borderRadius: '9999px' }}
               >
                 {item.kind === 'member' ? (
-                  <MemberBubble member={item.member} cell={cell} compact={compact} />
+                  <MemberBubble member={item.member} cell={cell} compact={compact} dead={isDead(item)} />
                 ) : item.project ? (
                   <ProjectBubble project={item.project} owner={ownerNames(item)} cell={cell} compact={compact} />
                 ) : null}
@@ -183,19 +175,6 @@ export default function BubbleBoard({
             </div>
           )
         })}
-        {addKeys.map((key) => (
-          <div
-            key={key}
-            ref={(el) => {
-              if (el) els.current.set(key, el)
-              else els.current.delete(key)
-            }}
-            className="bubble-cell"
-            style={{ width: cell, height: cell, transform: 'translate3d(-999px,-999px,0)' }}
-          >
-            <AddBubble cell={cell} compact={compact} onClick={onAdd} />
-          </div>
-        ))}
       </div>
     </div>
   )

@@ -57,6 +57,14 @@ body {
     radial-gradient(ellipse 18% 10% at 31% 17%, rgba(255, 255, 255, 0.95) 60%, rgba(255, 255, 255, 0) 100%),
     radial-gradient(circle 3px at 17% 33%, rgba(255, 255, 255, 0.95) 60%, rgba(255, 255, 255, 0) 100%);
 }
+/* Dead website: pale red, picture faded into it. */
+.soap-dead {
+  background: radial-gradient(circle, #ffd9de 58%, #ffc2ca 66%, #f59aa7 100%);
+  box-shadow: 0 6px 14px rgba(198, 47, 69, 0.14), inset 0 0 0 1.5px rgba(255, 255, 255, 0.8);
+}
+.soap-dead > .rounded-full {
+  opacity: 0.45;
+}
 .group:hover .soap {
   animation: wobble 600ms ease-in-out;
 }

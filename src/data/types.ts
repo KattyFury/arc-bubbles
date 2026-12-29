@@ -166,15 +166,22 @@ export const ORDERS = [
 ] as const
 export type Order = (typeof ORDERS)[number]['id']
 
-/** Sorted or filtered by points; a project counts with its highest builder. Unknown points come last. */
+/** A project whose link is dead, or a builder left with no working website. */
+export const isDead = (item: BoardItem): boolean => {
+  const projects = item.project ? [item.project] : item.member.projects
+  return projects.length > 0 && projects.every((p) => p.linkStatus === 'dead')
+}
+
+/** Sorted or filtered by points; a project counts with its highest builder. Unknown points come late, dead websites last. */
 export function orderItems(items: BoardItem[], order: Order): BoardItem[] {
-  if (order === 'default') return items
+  if (order === 'default') return [...items].sort((a, b) => Number(isDead(a)) - Number(isDead(b)))
   const points = (item: BoardItem) => Math.max(...[item.member, ...(item.coOwners ?? [])].map((m) => m.points ?? -1))
   const rule = ORDERS.find((o) => o.id === order)
   const min = rule && 'min' in rule ? rule.min : undefined
   return items
     .filter((item) => min === undefined || points(item) >= min)
     .sort((a, b) => {
+      if (isDead(a) !== isDead(b)) return isDead(a) ? 1 : -1
       const [p, q] = [points(a), points(b)]
       if (p < 0 || q < 0) return q - p
       return order === 'low' ? p - q : q - p

@@ -22,7 +22,7 @@ export default function ProjectBubble({ project, owner, cell, compact = false }:
 
   return (
     <div className="flex flex-col items-center" style={{ width: cell }}>
-      <div className="soap relative" style={{ width: d, height: d, padding: rimSize(d) }}>
+      <div className={`soap relative ${dead ? 'soap-dead' : ''}`} style={{ width: d, height: d, padding: rimSize(d) }}>
         {compact && dead ? <DeadMark className="absolute right-0 top-0 z-10 ring-2 ring-white" /> : null}
         <div
           className="flex h-full w-full items-center justify-center overflow-hidden rounded-full"

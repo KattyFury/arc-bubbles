@@ -24,7 +24,7 @@ export default function ModeSwitch({ mode, onMode }: Props) {
           role="tab"
           aria-selected={mode === m.id}
           onClick={() => onMode(m.id)}
-          className={`h-full rounded-full px-5 text-sm font-bold transition-colors ${
+          className={`h-full rounded-full px-2.5 text-sm sm:px-5 font-bold transition-colors ${
             mode === m.id ? 'bg-arc-surface text-arc-ink ring-2 ring-arc-accent' : 'text-arc-subtle hover:text-arc-ink'
           }`}
         >

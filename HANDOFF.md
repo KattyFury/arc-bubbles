@@ -28,10 +28,10 @@ State 2026-12-29: everything below is live, committed and pushed (live: 98 build
 ## Visitor features
 - Hover a bubble 0.7 s (same for every bubble; `OPEN_DELAY_MS` in `App.tsx`) or click it: info card. Floating bubbles slip from under a still mouse; a slip under 260 ms does not restart the timer.
 - Card button: Sửa (`EditDialog.tsx`: name, X, Arc House, up to 10 projects), goes to /admin. Báo cáo button, its admin tab and admin direct Sửa/Xoá were removed 2026-12-09 (Hiếu: useless); fixes now go through visitor Sửa + Duyệt.
-- `+` bubble: add a person (name, X, Arc House, one project) or a project for someone. Goes to Chờ duyệt.
+- Big + button, bottom centre: add a person (name, X, Arc House, one project) or a project for someone. Goes to Chờ duyệt.
 - Rate limit: 10 submissions per IP per hour. Same project link + same builder is refused (409) when sent and when approved; the same link for another builder is allowed (co-owner).
 - Every card has its own address: `/?builder=<id>`, `/?project=<link without https>`; copy button in the card.
-- Footer: sort/filter by points, camera, Word export (`src/lib/exportDocx.ts`). Search stays top right on phones.
+- Footer: sort/filter by points, camera, Word export (`src/lib/exportDocx.ts`). Dead websites (`isDead` in `types.ts`: a dead project, or a builder with no working website) are pale red and always last: board, picture, Word file. Search stays top right on phones.
 - Camera button: PNG export (`src/lib/exportBoard.ts`; icons via `/api/icon`).
 
 ## Admin (/admin, password)
