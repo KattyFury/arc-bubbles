@@ -1437,6 +1437,35 @@
       "avatar": "/avatars/lilyhoang210.jpg",
       "points": 6348,
       "pointsUpdatedAt": "2026-12-02"
+    },
+    {
+      "id": "hoang-anh-u1frz73ir8",
+      "name": "Hoang Anh",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/hoang-anh-u1frz73ir8",
+      "x": "https://x.com/HoanganhQue",
+      "projects": [
+        {
+          "name": "T-Rex Run Game",
+          "url": "https://graceful-capybara-a83282.netlify.app/"
+        }
+      ],
+      "tier": 1,
+      "points": 1649,
+      "pointsUpdatedAt": "2026-12-02"
+    },
+    {
+      "id": "ho-anh-nhat-5bgb2b8w9g",
+      "name": "Ho Anh nhat",
+      "bio": "",
+      "tags": [],
+      "arcHouse": "https://community.arc.io/home/users/ho-anh-nhat-5bgb2b8w9g",
+      "x": "https://x.com/nhatho123",
+      "projects": [],
+      "tier": 1,
+      "points": 2959,
+      "pointsUpdatedAt": "2026-12-02"
     }
   ]
 }

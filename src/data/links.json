@@ -467,6 +467,10 @@
       "status": "alive",
       "http": 200,
       "about": "Stake USDC on Arc and receive rUSDC, a liquid token that grows in value as rewards stream in."
+    },
+    "graceful-capybara-a83282.netlify.app": {
+      "status": "dead",
+      "http": 401
     }
   }
 }

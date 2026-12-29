@@ -2,7 +2,7 @@
 
 Builder Arc VN: a board of Arc Vietnam builders and their projects. React + Vite on Cloudflare Workers, plus a small API on D1. No wallet UI, no contract.
 
-State 2026-12-29: everything below is live, committed and pushed (live: 96 builders, 98 projects). Older notes: `docs/archive/HANDOFF-2026-12-08.md`.
+State 2026-12-29: everything below is live, committed and pushed (live: 98 builders, 99 projects). Older notes: `docs/archive/HANDOFF-2026-12-08.md`.
 
 ## Basics
 - Live: https://avnb.0xhieu.xyz. Admin: https://avnb.0xhieu.xyz/admin
@@ -14,8 +14,8 @@ State 2026-12-29: everything below is live, committed and pushed (live: 96 build
 
 ## Data
 - Base list: `src/data/members.json` (`tier` = stars; avatars in `public/avatars`, not auto-updated). `hidden: true` keeps a person in the file but off the board (7 people: not Vietnamese).
-- Points: `points` + `pointsUpdatedAt`, in members.json or, for `sub-<n>` people, in `submissions.data`. Last import 2026-12-29 (66 builders, matched by Arc House link); 21 still have the 2026-12-02 value, 2 have none (Nhã Trân, Nguyễn Thái Duy). Stars are the Architect badge, not points.
-- Links: `src/data/links.json` = status, HTTP code and site description per link, checked 2026-12-29. Dead = red "!": Vietphin, Luckydraw 98, ArcMap, Clean Privacy. FusePay is alive at fusepay.space (the dead one was fusepayapp.space). Refresh: request every link again, rewrite the file, deploy.
+- Points: `points` + `pointsUpdatedAt`, in members.json or, for `sub-<n>` people, in `submissions.data`. Last import 2026-12-29 (66 builders, matched by Arc House link); 23 still have the 2026-12-02 value, 2 have none (Nhã Trân, Nguyễn Thái Duy). Stars are the Architect badge, not points.
+- Links: `src/data/links.json` = status, HTTP code and site description per link, checked 2026-12-29. Dead = red "!": Vietphin, Luckydraw 98, T-Rex Run Game (all three: private Netlify), ArcMap, Clean Privacy. Every doubtful link was also opened in headless Chrome. The "96 websites" list Hiếu sent uses old links for 15 projects; the board already has the working ones, do not import those. Flowlend works only with www. Ho Anh nhat has no project shown: "Ví Chung" has no link yet. FusePay is alive at fusepay.space (the dead one was fusepayapp.space). Refresh: request every link again, rewrite the file, deploy.
 - `src/data/merge.ts` applies D1 on top of members.json, for the page and the worker. New files in `src/data` need `git add -f` (`.gitignore` has `data/`).
 - D1 `avnb-reports` (`worker/schema.sql`) overrides it at runtime, no redeploy:
   - `submissions`: visitor adds/edits, `pending` until approved in /admin.
@@ -42,7 +42,7 @@ State 2026-12-29: everything below is live, committed and pushed (live: 96 build
 All 82 links checked (fetch, JS bundle scan for wallet/chain code, Chrome for unclear pages, dead links re-checked from the VPS). 20 problems reported: 15 dead, 2 personal link pages, 3 not the person's (ave.ai, spheroiduniverse.io, arcbuilder.vercel.app). Hiếu handled all 20 (0 reports left). arc.cleanprivacy.org fails because the domain points at Railway without being added as a custom domain there (owner's fix).
 
 ## Next steps
-1. Hiếu will send more: remaining points, status of all links, older forum projects, categories.
+1. Hiếu will send more: remaining points, categories, the Ví Chung link.
 2. Phone layout with names (2026-12-29) not yet seen on Hiếu's iPhone (checked headless at 393 px).
 3. 31 projects still show initials (no icon, down, bot-blocked or emoji icon): set `logo` by hand if Hiếu sends them.
 4. Re-arrange the bubbles (planned 12-05): ask what decides order and size.
