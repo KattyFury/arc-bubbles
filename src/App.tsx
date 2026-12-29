@@ -5,9 +5,10 @@ import ModeSwitch from '@/components/ModeSwitch'
 import Toolbar from '@/components/Toolbar'
 import AddDialog from '@/components/AddDialog'
 import EditDialog from '@/components/EditDialog'
-import { Camera } from 'lucide-react'
+import { Camera, FileText } from 'lucide-react'
 import { toast } from 'sonner'
 import { exportBoard } from '@/lib/exportBoard'
+import { exportDocx } from '@/lib/exportDocx'
 import { useRoster } from '@/data/useRoster'
 import {
   COMMUNITY,
@@ -232,6 +233,22 @@ export default function App() {
             className="soft flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-white bg-white/80 text-arc-ink disabled:opacity-50"
           >
             <Camera size={18} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              exportDocx(
+                builders,
+                `Builder ${COMMUNITY}`,
+                `${builders.length} builder · ${projectCount} dự án · ${new Date().toLocaleDateString('vi-VN')}`,
+              )
+            }
+            disabled={builders.length === 0}
+            aria-label="Xuất dữ liệu"
+            title="Xuất dữ liệu"
+            className="soft flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-white bg-white/80 text-arc-ink disabled:opacity-50"
+          >
+            <FileText size={18} aria-hidden="true" />
           </button>
         </div>
       </footer>
